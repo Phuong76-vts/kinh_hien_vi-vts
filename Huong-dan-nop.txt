@@ -1,0 +1,16 @@
+BỘ HỌC LIỆU SỐ – KHTN 6: KÍNH HIỂN VI ẢO, QUAN SÁT TẾ BÀO (✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng)
+Bài 18, 19, 21 – SGK KHTN 6 Kết nối tri thức. Công văn 5158/SGDĐT-GDTrH.
+
+Gồm:
+1_Ho-so-hoc-lieu     : 5 hồ sơ Word, mỗi loại học liệu một hồ sơ (HL1 Bài giảng số, HL2 Trình bày–minh họa,
+                       HL3 Tương tác–mô phỏng, HL4 Kiểm tra–đánh giá, HL5 Hỗ trợ tự học)
+2_Web-hoc-lieu       : index.html – một trang web chứa cả 5 loại (5 thẻ), mở trực tiếp bằng trình duyệt, không cần mạng
+3_Phieu-danh-gia-BGK : phiếu thẩm định của Ban giám khảo, 5 phiếu (mỗi loại một phiếu) trong 1 file Word
+
+Việc cần làm trước khi nộp:
+1. Mở index.html bằng Notepad, sửa dòng  const AUTHOR="";  đã điền tên tác giả. (Tùy chọn: dán link Wordwall của tổ vào  const WORDWALL_URL="";)
+2. Đưa lên mạng: tạo repo GitHub chứa index.html rồi Import vào Vercel (hoặc kéo thả thư mục 2_Web-hoc-lieu lên Vercel).
+3. Điền địa chỉ web, tên tác giả , ngày ký vào 5 hồ sơ Word.
+4. Phiếu BGK là bản soạn theo nội dung Công văn 5158; khi có Phụ lục 1–5 chính thức của Sở, đối chiếu và thay.
+5. Qua thẩm định vòng 1 (tổ), vòng 2 (trường), ghi kết quả vào mục VI của từng hồ sơ.
+6. Gửi qua https://hoclieuso.haiphong.edu.vn/ – Đợt 1: trước 15/12/2026.
