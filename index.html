@@ -1,1117 +1,462 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>Thí nghiệm ảo Acid – Base – Thang pH</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #f5f7f5;
-        --surface: #ffffff;
-        --surface-2: #edf2ee;
-        --ink: #1d2620;
-        --muted: #5a685e;
-        --line: #d8e1da;
-        --accent: #0b7563;
-        --accent-soft: #e2f2ec;
-        --acid: #c93a1e;
-        --acid-soft: #fbe9e2;
-        --base: #1d5fc4;
-        --base-soft: #e4edfb;
-        --neutral: #3d9950;
-        --neutral-soft: #e6f3e4;
-        --warn-soft: #fdf3d8;
-        --warn-ink: #7a5b00;
-        --shadow: 0 1px 2px rgba(20, 40, 30, .06), 0 8px 24px rgba(20, 40, 30, .06);
-        --radius: 14px;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0f1411;
-          --surface: #171d19;
-          --surface-2: #1f2822;
-          --ink: #e9efe9;
-          --muted: #a3b3a7;
-          --line: #2d3a31;
-          --accent: #3cc2a5;
-          --accent-soft: #14332b;
-          --acid: #ff8a70;
-          --acid-soft: #3a2019;
-          --base: #7db1ff;
-          --base-soft: #1b2c47;
-          --neutral: #7cc98a;
-          --neutral-soft: #1d3320;
-          --warn-soft: #38300f;
-          --warn-ink: #f0d67c;
-          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-        }
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
-        font-size: 16px;
-        line-height: 1.6;
-      }
-      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px 64px; }
-      h1, h2, h3 { line-height: 1.25; margin: 0; }
-      p { margin: 0 0 12px; }
-      a { color: var(--accent); }
-      button { font-family: inherit; cursor: pointer; }
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHTN 6 – Kính hiển vi ảo: Quan sát tế bào</title>
+<style>
+:root{--g:#0f5e4a;--g2:#177a60;--mint:#d9f3ea;--ink:#14302a;--paper:#fbfdf9;--ora:#ff8a1f;--yel:#ffd23f;--pink:#c04b86;--bad:#b3261e;--ok:#1b7f3b;--line:#cfe3da;--mut:#53695f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#0d3b30;line-height:1.55}
+header{max-width:1080px;margin:auto;padding:14px 14px 4px;color:#fff;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end}
+.sch{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--yel);font-weight:700}
+h1{margin:2px 0 0;font-size:clamp(22px,4.6vw,36px);line-height:1.1}
+h1 small{display:block;font-size:.45em;font-weight:600;color:#bfe9da;margin-top:5px}
+.stars{background:var(--yel);color:#3a2a00;border-radius:999px;padding:6px 16px;font-weight:800;font-size:17px;box-shadow:0 3px 0 #c79a00}
+nav{max-width:1080px;margin:8px auto 0;padding:0 10px;display:flex;gap:6px;overflow-x:auto}
+nav button{flex:1;min-width:150px;border:0;border-radius:12px 12px 0 0;padding:10px 8px;font:inherit;font-weight:700;font-size:14px;background:#1d5d4d;color:#bfe9da;cursor:pointer}
+nav button small{display:block;font-weight:500;font-size:11px;opacity:.85}
+nav button.on{background:var(--paper);color:var(--g)}
+main{max-width:1080px;margin:0 auto;background:var(--paper);border-radius:0 0 18px 18px;padding:16px;min-height:60vh}
+.tab{display:none}.tab.on{display:block;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{margin:2px 0 4px;color:var(--g);font-size:23px}
+h3{margin:14px 0 4px;color:var(--g2);font-size:18px}
+.tag{display:inline-block;background:var(--g);color:var(--yel);font-weight:700;border-radius:8px;padding:1px 10px;font-size:13px;margin-right:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.goal{background:var(--mint);border-left:6px solid var(--g2);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.row{display:flex;gap:14px;flex-wrap:wrap}.col{flex:1;min-width:280px}
+button.b,.btn{font:inherit;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;background:var(--g);color:#fff}
+button.b.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--g2)}.opt.ok{background:#dff5e5;border-color:var(--ok)}.opt.no{background:#fde4e2;border-color:var(--bad)}
+.fb{margin-top:6px;font-size:14px;min-height:20px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hint{font-size:13.5px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.t th{background:var(--mint);color:var(--g)}
+select,input[type=text]{font:inherit;padding:5px 7px;border:2px solid var(--line);border-radius:8px;max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:2px solid var(--g2);background:#fff;color:var(--g);border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}
+.chip.sel{background:var(--g);color:#fff}.chip.used{opacity:.4;text-decoration:line-through}
+.scope{position:relative;width:100%;max-width:560px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;border:10px solid #222;box-shadow:0 0 0 4px #888,0 10px 24px rgba(0,0,0,.35);margin:auto}
+.scope canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.scope .warn{position:absolute;left:8%;right:8%;top:42%;background:rgba(179,38,30,.92);color:#fff;text-align:center;padding:8px;border-radius:10px;font-weight:700;display:none}
+.ctl{display:grid;grid-template-columns:90px 1fr 46px;gap:6px 8px;align-items:center;font-size:14px;margin:6px 0}
+.ctl input[type=range]{width:100%}
+.mag button{margin:2px;padding:7px 12px}.mag button.on{background:var(--ora)}
+.mis{list-style:none;padding:0;margin:6px 0}.mis li{padding:5px 8px;border-radius:8px;margin:3px 0;background:#f1f6f3;font-size:14px}
+.mis li.done{background:#dff5e5}.mis li.done:before{content:"✅ "}.mis li:not(.done):before{content:"⬜ "}
+.gal{display:flex;gap:8px;flex-wrap:wrap}.gal .th{width:120px;text-align:center;font-size:12px}
+.gal .ring{width:120px;height:120px;border-radius:50%;overflow:hidden;background:#000;border:3px solid #333}
+.gal img{width:100%;height:100%;display:block}
+svg text{font-family:inherit}
+.hs{cursor:pointer}.hs:hover{filter:brightness(1.1)}
+.leg span{display:inline-block;margin:3px 6px 3px 0;padding:3px 9px;border-radius:999px;background:var(--mint);font-size:13px;cursor:default}
+.leg span:hover,.leg span.on{background:var(--ora);color:#fff}
+details{background:#f5faf7;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
+summary{cursor:pointer;font-weight:700;color:var(--g2)}
+.lv{display:inline-block;border-radius:6px;padding:0 8px;color:#fff;font-weight:700;font-size:12px;margin-right:6px}
+.lv1{background:#2e8b57}.lv2{background:#d98200}.lv3{background:#b3261e}
+footer{max-width:1080px;margin:10px auto;padding:0 12px 24px;color:#9fd2c0;font-size:12.5px}
+@media print{header,nav,.btn,button{display:none}body{background:#fff}main{padding:0}.tab{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="sch" id="school">Trường THCS Võ Thị Sáu · Hải Phòng · KHTN 6 – Kết nối tri thức với cuộc sống</div>
+ <h1>Kính hiển vi ảo – Quan sát tế bào<small>Bộ học liệu số: Bài 18 · Bài 19 · Bài 21 (Thực hành quan sát và phân biệt một số loại tế bào)</small></h1></div>
+ <div><div class="stars" id="stars">⭐ 0</div><div style="font-size:11.5px;color:#ffd23f;margin-top:4px;text-align:right">✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng</div></div>
+</header>
+<nav id="nav">
+ <button data-t="t1" class="on">1 · Bài giảng số<small>tiến trình có tương tác</small></button>
+ <button data-t="t2">2 · Trình bày, minh họa<small>hình, sơ đồ, infographic</small></button>
+ <button data-t="t3">3 · Kính hiển vi ảo<small>tương tác và mô phỏng</small></button>
+ <button data-t="t4">4 · Kiểm tra, đánh giá<small>10 câu + phiếu thực hành</small></button>
+ <button data-t="t5">5 · Hỗ trợ tự học<small>3 mức, gợi ý, tự đánh giá</small></button>
+</nav>
+<main>
 
-      /* ---------- Header ---------- */
-      header.top { padding: 34px 0 8px; }
-      .crumb { color: var(--muted); font-size: .9rem; font-weight: 600; margin-bottom: 10px; }
-      h1.title { font-size: clamp(1.7rem, 4.6vw, 2.6rem); font-weight: 800; letter-spacing: -.01em; }
-      .subtitle { font-size: clamp(1rem, 2.4vw, 1.15rem); color: var(--muted); margin-top: 8px; max-width: 46em; }
-      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-      .chip {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-        padding: 7px 14px; font-size: .88rem; font-weight: 600; box-shadow: var(--shadow);
-      }
-      .chip b { color: var(--accent); font-weight: 700; }
+<!-- ================= 1. BÀI GIẢNG SỐ ================= -->
+<section class="tab on" id="t1">
+ <h2><span class="tag">Bài giảng số</span>Tế bào – đơn vị cơ bản của sự sống và thực hành quan sát tế bào</h2>
+ <div class="goal"><b>Yêu cầu cần đạt:</b> (1) Nêu được khái niệm, chức năng của tế bào; (2) nhận biết hình dạng, kích thước một số loại tế bào; (3) nêu và gọi tên được các thành phần chính của tế bào thực vật, tế bào động vật; (4) sử dụng kính hiển vi quang học quan sát được tế bào biểu bì hành tây, phân biệt với tế bào trứng cá.<br>
+ <span class="hint">Tiến trình 5 hoạt động (khoảng 2 tiết): bấm lần lượt từng hoạt động bên dưới.</span></div>
+ <div class="chips" id="stepbar"></div>
+ <div id="stepbody"></div>
+</section>
 
-      /* ---------- Nav ---------- */
-      nav.toc {
-        position: sticky; top: 0; z-index: 40; margin: 22px -18px 0; padding: 10px 18px;
-        background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
-        display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-      }
-      nav.toc::-webkit-scrollbar { display: none; }
-      nav.toc a {
-        white-space: nowrap; text-decoration: none; color: var(--ink); font-weight: 600; font-size: .9rem;
-        padding: 9px 13px; border-radius: 999px; border: 1px solid transparent;
-      }
-      nav.toc a:hover { border-color: var(--line); background: var(--surface); }
+<!-- ================= 2. TRÌNH BÀY, MINH HỌA ================= -->
+<section class="tab" id="t2">
+ <h2><span class="tag">Trình bày, minh họa</span>Hình ảnh và sơ đồ về tế bào, kính hiển vi, cách làm tiêu bản</h2>
+ <p class="hint">Mọi hình do tác giả tự vẽ bằng mã (không dùng ảnh bên ngoài). Di chuột (hoặc chạm) vào tên để nhìn bộ phận tương ứng.</p>
+ <div class="card"><h3>A. Các bộ phận của kính hiển vi quang học</h3>
+  <div class="row"><div class="col" id="msvg"></div><div class="col"><div class="leg" id="mleg"></div><div id="minfo" class="goal">Chạm vào một bộ phận để xem chức năng.</div></div></div></div>
+ <div class="card"><h3>B. Tế bào thực vật và tế bào động vật (sơ đồ)</h3>
+  <div class="row"><div class="col" id="plantsvg"></div><div class="col" id="animsvg"></div></div>
+  <table class="t" style="margin-top:8px"><tr><th>Thành phần</th><th>Tế bào thực vật</th><th>Tế bào động vật</th><th>Chức năng chính</th></tr>
+  <tr><td>Thành tế bào</td><td>Có</td><td>Không</td><td>Bảo vệ, giữ hình dạng tế bào</td></tr>
+  <tr><td>Màng tế bào</td><td>Có</td><td>Có</td><td>Bao bọc, kiểm soát chất đi vào – đi ra</td></tr>
+  <tr><td>Chất tế bào</td><td>Có</td><td>Có</td><td>Nơi diễn ra phần lớn hoạt động sống</td></tr>
+  <tr><td>Nhân</td><td>Có</td><td>Có</td><td>Điều khiển hoạt động sống của tế bào</td></tr>
+  <tr><td>Lục lạp</td><td>Có (ở tế bào lá, phần xanh)</td><td>Không</td><td>Quang hợp</td></tr>
+  <tr><td>Không bào lớn</td><td>Thường có</td><td>Nhỏ hoặc không</td><td>Chứa nước, chất dự trữ</td></tr></table></div>
+ <div class="card"><h3>C. Bốn bước làm tiêu bản biểu bì hành tây</h3><div id="storysvg"></div></div>
+ <div class="card"><h3>D. Hình dạng tế bào rất đa dạng</h3><div id="shapesvg"></div></div>
+</section>
 
-      /* ---------- Sections ---------- */
-      section { margin-top: 44px; scroll-margin-top: 76px; }
-      .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-      .sec-num {
-        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-        background: var(--accent); color: #fff; font-weight: 800; font-size: 1rem;
-      }
-      @media (prefers-color-scheme: dark) { .sec-num { color: #06231c; } }
-      .sec-head h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 800; }
-      .sec-desc { color: var(--muted); max-width: 52em; margin-bottom: 18px; }
-      .card {
-        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-        box-shadow: var(--shadow); padding: 22px;
-      }
-      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-      @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+<!-- ================= 3. KÍNH HIỂN VI ẢO ================= -->
+<section class="tab" id="t3">
+ <h2><span class="tag">Tương tác và mô phỏng</span>Phòng thực hành ảo: Kính hiển vi quan sát tế bào</h2>
+ <div class="goal">Làm đúng thao tác như Bài 4 – Bài 21: <b>chọn tiêu bản → vật kính nhỏ lấy nét → chuyển vật kính 40x → tìm nhân → chụp và vẽ</b>. Kéo (hoặc dùng nút mũi tên) để di chuyển tiêu bản.</div>
+ <div class="row">
+  <div class="col" style="flex:1.2">
+   <div class="scope"><canvas id="cv" width="560" height="560"></canvas><div class="warn" id="warn">⚠️ Vật kính chạm lam kính! Vặn ốc to ngược lại ngay.</div></div>
+   <p class="hint" style="text-align:center" id="fov"></p>
+  </div>
+  <div class="col">
+   <h3>1. Chọn tiêu bản</h3>
+   <select id="slsel"><option value="">— chọn tiêu bản —</option><option value="hanh">Biểu bì vảy hành tây (SGK Bài 21)</option><option value="trung">Tế bào trứng cá (SGK Bài 21)</option><option value="nm">Tế bào niêm mạc má người (mở rộng)</option></select>
+   <h3>2. Vật kính</h3>
+   <div class="mag" id="mag"><button class="b on" data-m="4">4x</button><button class="b" data-m="10">10x</button><button class="b" data-m="40">40x</button></div>
+   <h3>3. Lấy nét và ánh sáng</h3>
+   <div class="ctl"><span>Ốc to</span><input type="range" id="coarse" min="0" max="100" value="5"><b id="cv1">5</b>
+    <span>Ốc nhỏ</span><input type="range" id="fine" min="0" max="100" value="50"><b id="cv2">50</b>
+    <span>Ánh sáng</span><input type="range" id="light" min="20" max="100" value="75"><b id="cv3">75</b></div>
+   <div class="row" style="gap:4px"><button class="b alt" data-mv="l">◀</button><button class="b alt" data-mv="u">▲</button><button class="b alt" data-mv="d">▼</button><button class="b alt" data-mv="r">▶</button><button class="b" id="snap" disabled>📷 Chụp và ghi vào bảng thu hoạch</button></div>
+   <h3>Nhiệm vụ</h3>
+   <ul class="mis" id="mis"></ul>
+   <div class="fb" id="mfb"></div>
+  </div>
+ </div>
+ <div class="card"><h3>Bảng thu hoạch (theo mục III, Bài 21)</h3>
+  <p class="hint">Ảnh em chụp được:</p><div class="gal" id="gal"><span class="hint">Chưa có ảnh nào.</span></div>
+  <div style="overflow-x:auto"><table class="t" style="margin-top:8px"><tr><th></th><th>Tế bào biểu bì hành tây</th><th>Tế bào trứng cá</th></tr>
+  <tr><td>Thành phần quan sát được</td><td><input type="text" id="h1" placeholder="vd: …"></td><td><input type="text" id="t1x" placeholder="vd: …"></td></tr>
+  <tr><td>Thành phần không quan sát được</td><td><input type="text" id="h2" placeholder="vd: …"></td><td><input type="text" id="t2x" placeholder="vd: …"></td></tr></table></div>
+  <button class="b" id="chk">Kiểm tra bảng</button> <div class="fb" id="chkfb"></div></div>
+</section>
 
-      /* ---------- Định danh table ---------- */
-      table.meta { width: 100%; border-collapse: collapse; font-size: .95rem; }
-      table.meta th, table.meta td { text-align: left; padding: 9px 10px; vertical-align: top; border-bottom: 1px solid var(--line); }
-      table.meta th { width: 34%; color: var(--muted); font-weight: 600; }
-      table.meta tr:last-child th, table.meta tr:last-child td { border-bottom: none; }
-      ul.goals { margin: 0; padding-left: 20px; }
-      ul.goals li { margin-bottom: 9px; }
-      ul.goals li::marker { color: var(--accent); font-weight: 700; }
-      .note-box {
-        background: var(--warn-soft); color: var(--warn-ink); border-radius: 10px;
-        padding: 12px 16px; font-size: .93rem; margin-top: 14px;
-      }
+<!-- ================= 4. KIỂM TRA ĐÁNH GIÁ ================= -->
+<section class="tab" id="t4">
+ <h2><span class="tag">Kiểm tra, đánh giá</span>Bài kiểm tra nhanh 10 câu và phiếu đánh giá thực hành</h2>
+ <p class="hint">Mỗi lần làm, thứ tự đáp án đổi khác. Điểm chỉ lưu trên máy em, không gửi đi đâu.</p>
+ <div id="quiz"></div>
+ <div class="card"><h3>Phiếu đánh giá thực hành kính hiển vi (giáo viên hoặc bạn cùng nhóm chấm)</h3>
+  <table class="t"><tr><th>Tiêu chí</th><th>Đạt (2đ)</th><th>Chưa hoàn toàn (1đ)</th><th>Chưa đạt (0đ)</th><th>Điểm</th></tr>
+   <tr><td>1. Chuẩn bị và đặt tiêu bản đúng</td><td>Đủ dụng cụ, lamen không bọt khí</td><td>Có bọt khí hoặc thiếu 1 dụng cụ</td><td>Sai nhiều</td><td><select class="rb"><option>0</option><option>1</option><option>2</option></select></td></tr>
+   <tr><td>2. Dùng vật kính nhỏ trước, lấy nét rõ</td><td>10x rõ nét, tự điều chỉnh</td><td>Rõ nét khi được nhắc</td><td>Không lấy được nét</td><td><select class="rb"><option>0</option><option>1</option><option>2</option></select></td></tr>
+   <tr><td>3. Chuyển sang 40x an toàn</td><td>Chỉ dùng ốc nhỏ, không chạm lam kính</td><td>Dùng ốc to nhưng kịp dừng</td><td>Để vật kính chạm lam kính</td><td><select class="rb"><option>0</option><option>1</option><option>2</option></select></td></tr>
+   <tr><td>4. Vẽ và ghi chú hình quan sát</td><td>Vẽ đúng, đủ 3 chú thích</td><td>Thiếu 1 chú thích</td><td>Thiếu nhiều</td><td><select class="rb"><option>0</option><option>1</option><option>2</option></select></td></tr>
+   <tr><td>5. Trả lời câu hỏi và vệ sinh sau thực hành</td><td>Đúng cả 2 ý, dọn gọn</td><td>Đúng 1 ý</td><td>Chưa trả lời được</td><td><select class="rb"><option>0</option><option>1</option><option>2</option></select></td></tr></table>
+  <p><b>Tổng: <span id="rtot">0</span>/10</b> — <span id="rlv" class="hint"></span></p></div>
+</section>
 
-      /* ---------- Kiến thức ---------- */
-      .concept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-      @media (max-width: 760px) { .concept-grid { grid-template-columns: 1fr; } }
-      .concept { border-radius: var(--radius); padding: 18px; border: 1px solid var(--line); }
-      .concept h3 { font-size: 1.05rem; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
-      .concept p { font-size: .94rem; margin: 0; }
-      .dot { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; }
-      .concept.acid { background: var(--acid-soft); } .concept.acid .dot { background: var(--acid); }
-      .concept.base { background: var(--base-soft); } .concept.base .dot { background: var(--base); }
-      .concept.neut { background: var(--neutral-soft); } .concept.neut .dot { background: var(--neutral); }
-      .formula { font-weight: 700; white-space: nowrap; }
+<!-- ================= 5. TỰ HỌC ================= -->
+<section class="tab" id="t5">
+ <h2><span class="tag">Hỗ trợ tự học</span>Phiếu nhiệm vụ tự học 3 mức độ</h2>
+ <p class="hint">Chọn mức phù hợp với em. Bí quyết: làm xong mức dễ rồi sang mức tiếp theo. Gợi ý mở dần từng nấc, hãy tự nghĩ trước.</p>
+ <div id="selfstudy"></div>
+ <div class="card"><h3>Em tự đánh giá</h3><div id="selfchk"></div><div class="fb" id="selffb"></div></div>
+</section>
+</main>
+<footer>Học liệu số đề xuất theo Công văn số 5158/SGDĐT-GDTrH (Sở GDĐT Hải Phòng). Hình vẽ do tác giả tự dựng bằng mã; nội dung bám SGK KHTN 6 – Kết nối tri thức với cuộc sống (Bài 18, 19, 21). Xây dựng có hỗ trợ của công cụ trí tuệ nhân tạo (Claude); tác giả đã kiểm tra, đối chiếu và chịu trách nhiệm về nội dung. <span id="auth"></span><br><button class="btn" style="background:#1d5d4d;padding:4px 10px" id="exp">Xuất tiến độ (.json)</button> <button class="btn" style="background:#1d5d4d;padding:4px 10px" id="clr">Xoá tiến độ trên máy này</button></footer>
 
-      .scale-wrap { margin: 6px 0 4px; }
-      .scale { display: flex; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-      .scale div {
-        flex: 1 1 0; height: 52px; display: flex; align-items: flex-end; justify-content: center;
-        padding-bottom: 5px; color: #fff; font-weight: 700; font-size: .82rem; text-shadow: 0 1px 3px rgba(0,0,0,.45);
-      }
-      .scale-zones { display: flex; margin-top: 8px; font-size: .88rem; font-weight: 600; }
-      .scale-zones .z-acid { flex: 7; color: var(--acid); }
-      .scale-zones .z-neut { flex: 1; text-align: center; color: var(--neutral); }
-      .scale-zones .z-base { flex: 7; text-align: right; color: var(--base); }
-      .scale-examples { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+<script>
+"use strict";
+const AUTHOR="Hà Thị Thu – Nguyễn Thị Thanh Hoa";
+const WORDWALL_URL="";      // (tuỳ chọn) dán link Wordwall của tổ vào đây, nút sẽ hiện trong Hoạt động 4
+const NIL=new Proxy({},{get:()=>()=>NIL,set:()=>true}),$=s=>document.querySelector(s)||NIL, $$=s=>[...document.querySelectorAll(s)];
+if(AUTHOR) $("#auth").textContent="Tác giả: "+AUTHOR+".";
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}},d(k){try{localStorage.removeItem(k)}catch(e){}}};
+let stars=+(LS.g("khtn6_stars")||0);
+function addStar(n){stars+=n;LS.s("khtn6_stars",stars);$("#stars").textContent="⭐ "+stars}
+$("#stars").textContent="⭐ "+stars;
+$$("#nav button").forEach(b=>b.onclick=()=>{$$("#nav button").forEach(x=>x.classList.toggle("on",x===b));$$(".tab").forEach(t=>t.classList.toggle("on",t.id===b.dataset.t))});
+function goTab(id){$(`#nav button[data-t=${id}]`).click();window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-      table.ind { width: 100%; border-collapse: collapse; font-size: .94rem; margin-top: 8px; }
-      table.ind th, table.ind td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; }
-      table.ind thead th { background: var(--surface-2); font-weight: 700; }
-      .swatch { display: inline-block; width: 13px; height: 13px; border-radius: 4px; margin-right: 7px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15); }
-      .table-scroll { overflow-x: auto; }
-      @media (max-width: 560px) {
-        table.ind { font-size: .8rem; }
-        table.ind th, table.ind td { padding: 6px 6px; overflow-wrap: anywhere; }
-        .swatch { margin-right: 4px; }
-      }
+/* ============ SVG: sơ đồ tế bào (có nhãn) ============ */
+const PARTS={thanh:"Thành tế bào",mang:"Màng tế bào",chat:"Chất tế bào",nhan:"Nhân",lucLap:"Lục lạp",khongBao:"Không bào"};
+function cellSVG(kind,id){
+ if(kind==="plant") return `<svg id="${id}" viewBox="0 0 300 220" width="100%"><rect x="12" y="14" width="276" height="192" rx="22" fill="none" stroke="#b08a4a" stroke-width="13" data-part="thanh" class="hs"/>
+ <rect x="19" y="21" width="262" height="178" rx="16" fill="#e4f4d2" data-part="chat" class="hs"/>
+ <rect x="19" y="21" width="262" height="178" rx="16" fill="none" stroke="#c04b86" stroke-width="5" data-part="mang" class="hs"/>
+ <ellipse cx="170" cy="118" rx="74" ry="50" fill="#bfe6f5" stroke="#8cc7de" data-part="khongBao" class="hs"/>
+ <circle cx="62" cy="78" r="19" fill="#f2b8d4" stroke="#b5528a" stroke-width="2.5" data-part="nhan" class="hs"/><circle cx="62" cy="78" r="6" fill="#b5528a" pointer-events="none"/>
+ ${[[48,150],[92,168],[110,48],[236,60],[240,170]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="14" ry="8" fill="#3aa34a" stroke="#1f6e2d" data-part="lucLap" class="hs"/>`).join("")}</svg>`;
+ return `<svg id="${id}" viewBox="0 0 300 220" width="100%"><path d="M150 16c52-4 108 28 120 78 12 52-22 98-76 108-56 10-120-12-142-60C32 94 70 20 150 16z" fill="#fde9d9" stroke="#c04b86" stroke-width="6" data-part="mang" class="hs"/>
+ <path d="M150 28c44-2 92 24 102 66 10 44-18 84-64 92-48 8-102-10-120-52C54 100 84 30 150 28z" fill="#fbd9bd" data-part="chat" class="hs"/>
+ <circle cx="150" cy="108" r="30" fill="#f2b8d4" stroke="#b5528a" stroke-width="2.5" data-part="nhan" class="hs"/><circle cx="150" cy="108" r="9" fill="#b5528a" pointer-events="none"/></svg>`;
+}
 
-      /* ---------- Phòng thí nghiệm ảo ---------- */
-      .lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-      .tab-btn {
-        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-        border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: .95rem; min-height: 44px;
-      }
-      .tab-btn[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-      @media (prefers-color-scheme: dark) { .tab-btn[aria-selected="true"] { color: #06231c; } }
-      .lab-panel { display: none; }
-      .lab-panel.active { display: block; }
-      .lab-layout { display: grid; grid-template-columns: 300px 1fr 300px; gap: 18px; align-items: start; }
-      @media (max-width: 920px) { .lab-layout { grid-template-columns: 1fr 1fr; } .lab-stage-box { order: -1; grid-column: 1 / -1; } }
-      @media (max-width: 560px) { .lab-layout { grid-template-columns: 1fr; } }
-      .lab-box h3 { font-size: 1rem; margin-bottom: 10px; }
-      .sample-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-      .sample-btn {
-        text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-        border-radius: 10px; padding: 9px 11px; font-size: .88rem; font-weight: 600; line-height: 1.35; min-height: 44px;
-      }
-      .sample-btn small { display: block; color: var(--muted); font-weight: 500; font-size: .76rem; margin-top: 2px; }
-      .sample-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
-      .test-btns { display: grid; gap: 8px; }
-      .test-btn {
-        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 10px;
-        padding: 10px 13px; font-weight: 700; font-size: .92rem; text-align: left; min-height: 46px;
-      }
-      .test-btn:hover { border-color: var(--accent); }
-      .test-btn:disabled { opacity: .55; cursor: wait; }
-      .stage {
-        background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
-        display: flex; flex-direction: column; align-items: center; padding: 14px 10px 10px; min-height: 320px;
-      }
-      .stage .stage-label { font-weight: 700; font-size: .95rem; margin-bottom: 4px; text-align: center; }
-      .stage svg { width: 210px; max-width: 70vw; height: auto; }
-      .glass-fill { fill: rgba(120, 160, 150, .10); }
-      .glass-line { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; }
-      .tick { stroke: var(--muted); stroke-width: 1.4; opacity: .7; }
-      .liquid { transition: fill .6s ease; }
-      .strip { transition: transform .55s ease, fill .4s ease; }
-      .probe { transition: transform .55s ease; }
-      .probe-body { fill: #37414d; }
-      .probe-tip { fill: #9fb4c7; }
-      @media (prefers-color-scheme: dark) { .probe-body { fill: #aeb9c4; } .probe-tip { fill: #5d748c; } }
-      .drop { opacity: 0; }
-      .drop.falling { animation: dropfall .45s ease-in forwards; }
-      @keyframes dropfall { 0% { opacity: 1; transform: translateY(0); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(58px); } }
-      .ph-display {
-        font-size: 2.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -.01em;
-        font-variant-numeric: tabular-nums;
-      }
-      .ph-display small { font-size: 1rem; color: var(--muted); font-weight: 600; }
-      .badge-env {
-        display: inline-block; border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: .9rem; margin: 8px 0;
-      }
-      .badge-env.acid { background: var(--acid-soft); color: var(--acid); }
-      .badge-env.base { background: var(--base-soft); color: var(--base); }
-      .badge-env.neutral { background: var(--neutral-soft); color: var(--neutral); }
-      .result-list { margin: 10px 0 0; padding: 0; list-style: none; font-size: .93rem; }
-      .result-list li { padding: 8px 0; border-top: 1px dashed var(--line); }
-      .result-list li b { display: block; font-size: .82rem; color: var(--muted); text-transform: none; letter-spacing: 0; }
-      .btn {
-        border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 10px;
-        padding: 10px 18px; font-weight: 700; font-size: .95rem; min-height: 46px;
-      }
-      @media (prefers-color-scheme: dark) { .btn { color: #06231c; } }
-      .btn.ghost { background: transparent; color: var(--accent); }
-      .btn:disabled { opacity: .45; cursor: not-allowed; }
-      .btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
-      .toggle-row { display: flex; gap: 8px; margin-bottom: 14px; }
-      .toggle-row .tab-btn { flex: 1; }
-      .log-list { margin: 12px 0 0; padding-left: 20px; font-size: .93rem; }
-      .log-list li { margin-bottom: 5px; }
-      .curve-box { margin-top: 6px; }
-      .curve-box svg { width: 100%; height: auto; }
-      .axis-text { font-size: 10px; fill: var(--muted); font-weight: 600; }
-      .curve-line { fill: none; stroke: var(--accent); stroke-width: 2.4; }
-      .curve-dot { fill: var(--acid); stroke: var(--surface); stroke-width: 2; }
-      .curve-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
-      .progress-line { font-weight: 700; color: var(--accent); margin-bottom: 10px; }
-      td.done { font-weight: 600; }
-      td.empty { color: var(--muted); }
+/* ============ 1. BÀI GIẢNG SỐ ============ */
+const STEPS=["① Khởi động","② Khám phá: kích thước","③ Khám phá: hình dạng","④ Cấu tạo tế bào","⑤ Thực hành và vận dụng"];
+let step=0, stepDone={};
+function renderSteps(){
+ $("#stepbar").innerHTML=STEPS.map((s,i)=>`<button class="chip ${i===step?"sel":""}" data-i="${i}">${s}${stepDone[i]?" ✔":""}</button>`).join("");
+ $$("#stepbar .chip").forEach(b=>b.onclick=()=>{step=+b.dataset.i;renderSteps()});
+ [s0,s1,s2,s3,s4][step]();
+}
+function s0(){
+ $("#stepbody").innerHTML=`<div class="card"><h3>Khởi động – Em dự đoán</h3>
+ <p>Một bức tường được xây từ rất nhiều viên gạch. Theo em, cơ thể một cây lúa, một con cá được “xây” từ thành phần nào?</p>
+ <div id="q0"></div><div class="fb" id="f0"></div></div>`;
+ const opts=[["Từ rất nhiều tế bào",1],["Từ các viên gạch nhỏ như bức tường",0],["Từ một khối chất lỏng liền nhau",0],["Chỉ có người mới có tế bào",0]];
+ $("#q0").innerHTML=shuffle(opts).map(o=>`<button class="opt" data-c="${o[1]}">${o[0]}</button>`).join("");
+ $$("#q0 .opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.c==="1";b.classList.add(ok?"ok":"no");
+  $("#f0").className="fb "+(ok?"ok":"no");
+  $("#f0").textContent=ok?"Đúng rồi! Tế bào là đơn vị cấu trúc và chức năng cơ bản của mọi sinh vật (trừ virus không có cấu tạo tế bào). Mình cùng quan sát tế bào bằng kính hiển vi nhé.":"Chưa đúng. Hãy thử lại: sinh vật được tạo nên từ những “viên gạch sự sống” rất nhỏ.";
+  if(ok&&!stepDone[0]){stepDone[0]=1;addStar(1);renderSteps()}});
+}
+const SIZES=[ // tên, kích thước ước chừng (mm), ghi chú
+ {n:"Tế bào trứng gà (lòng đỏ)",mm:30,e:"🥚"},{n:"Tế bào trứng cá",mm:2,e:"🐟"},{n:"Tế bào biểu bì hành tây",mm:.2,e:"🧅"},
+ {n:"Tế bào hồng cầu người",mm:.007,e:"🩸"},{n:"Vi khuẩn (cỡ nhỏ)",mm:.002,e:"🦠"}];
+function s1(){
+ $("#stepbody").innerHTML=`<div class="card"><h3>Khám phá 1 – Kích thước tế bào: chọn dụng cụ quan sát</h3>
+ <p class="hint">Chọn dụng cụ rồi xem tế bào nào em nhìn thấy được. (Kích thước là giá trị gần đúng, chỉ để so sánh.)</p>
+ <div class="chips" id="tools"><button class="chip sel" data-m="0.1">👁️ Mắt thường</button><button class="chip" data-m="0.02">🔍 Kính lúp</button><button class="chip" data-m="0.0002">🔬 Kính hiển vi quang học</button></div>
+ <table class="t" id="sztab"></table>
+ <p><b>Em rút ra:</b> <select id="sq"><option value="">— chọn —</option><option value="1">Phần lớn tế bào rất nhỏ, cần kính hiển vi để quan sát</option><option value="0">Mọi tế bào đều nhìn thấy bằng mắt thường</option><option value="0">Mọi tế bào đều có kích thước bằng nhau</option></select>
+ <div class="fb" id="sfb"></div></div>`;
+ let thr=0.1;
+ function draw(){$("#sztab").innerHTML="<tr><th>Tế bào</th><th>Kích thước gần đúng</th><th>Thấy được?</th></tr>"+SIZES.map(s=>{const ok=s.mm>=thr;return `<tr><td>${s.e} ${s.n}</td><td>${s.mm>=1?s.mm+" mm":(s.mm*1000)+" µm"}</td><td>${ok?"✅ Thấy":"❌ Chưa thấy"}</td></tr>`}).join("")}
+ draw();
+ $$("#tools .chip").forEach(b=>b.onclick=()=>{$$("#tools .chip").forEach(x=>x.classList.toggle("sel",x===b));thr=+b.dataset.m;draw()});
+ $("#sq").onchange=e=>{const ok=e.target.value==="1";$("#sfb").className="fb "+(ok?"ok":"no");$("#sfb").textContent=ok?"Chính xác! Hầu hết tế bào có kích thước rất nhỏ nên phải dùng kính hiển vi.":"Chưa đúng, em nhìn lại cột “Thấy được?”.";if(ok&&!stepDone[1]){stepDone[1]=1;addStar(1);renderSteps()}};
+}
+function s2(){
+ const items=[["sphere","Tế bào trứng","hình cầu"],["disc","Tế bào hồng cầu","hình đĩa, lõm hai mặt"],["star","Tế bào thần kinh","nhiều nhánh"],["poly","Tế bào biểu bì","nhiều cạnh, xếp sát nhau"]];
+ const svg={sphere:`<circle cx="40" cy="40" r="30" fill="#ffb347" stroke="#c9741a" stroke-width="3"/>`,disc:`<ellipse cx="40" cy="40" rx="30" ry="22" fill="#d4474a" stroke="#8b1d20" stroke-width="3"/><ellipse cx="40" cy="40" rx="12" ry="8" fill="#b02f33"/>`,star:`<g stroke="#6a4c93" stroke-width="3" fill="none"><path d="M40 40L10 12M40 40L70 14M40 40L8 56M40 40L72 62M40 40L40 76"/></g><circle cx="40" cy="40" r="11" fill="#b196d9" stroke="#6a4c93" stroke-width="3"/>`,poly:`<polygon points="14,40 28,14 54,14 68,40 54,66 28,66" fill="#d7efc7" stroke="#4f8f3a" stroke-width="3"/><circle cx="41" cy="40" r="8" fill="#e8b3d0"/>`};
+ $("#stepbody").innerHTML=`<div class="card"><h3>Khám phá 2 – Hình dạng tế bào: nối hình với tên</h3>
+ <p class="hint">Chọn một hình, rồi chọn cách mô tả đúng.</p>
+ <div class="row" id="shp">${shuffle(items).map(it=>`<div class="card" style="width:210px;text-align:center"><svg viewBox="0 0 80 80" width="90">${svg[it[0]]}</svg><div><b>${it[1]}</b></div>
+ <select data-a="${it[2]}"><option value="">— hình dạng —</option>${shuffle(items).map(x=>`<option>${x[2]}</option>`).join("")}</select><div class="hint"></div></div>`).join("")}</div>
+ <div class="fb" id="shfb"></div></div>`;
+ $$("#shp select").forEach(s=>s.onchange=()=>{const ok=s.value===s.dataset.a;s.nextElementSibling.textContent=s.value?(ok?"✅ Đúng":"❌ Chưa đúng"):"";
+  const all=$$("#shp select").every(x=>x.value===x.dataset.a);if(all){$("#shfb").className="fb ok";$("#shfb").textContent="Tuyệt! Tế bào có nhiều hình dạng khác nhau, phù hợp với chức năng của chúng.";if(!stepDone[2]){stepDone[2]=1;addStar(1);renderSteps()}}});
+}
+let lab={kind:"plant",sel:null,got:{},tries:0};
+function s3(){
+ const plant=lab.kind==="plant"; const keys=plant?["thanh","mang","chat","nhan","lucLap","khongBao"]:["mang","chat","nhan"];
+ lab.got={};lab.sel=null;
+ $("#stepbody").innerHTML=`<div class="card"><h3>Cấu tạo tế bào – gắn nhãn vào sơ đồ</h3>
+ <div class="chips"><button class="chip ${plant?"sel":""}" id="kp">Tế bào thực vật</button><button class="chip ${plant?"":"sel"}" id="ka">Tế bào động vật</button></div>
+ <p class="hint">Chọn một nhãn, rồi chạm vào đúng vị trí trên sơ đồ.</p>
+ <div class="row"><div class="col" id="lsvg">${cellSVG(lab.kind,"cellL")}</div><div class="col"><div class="chips" id="lchips">${shuffle(keys).map(k=>`<button class="chip" data-k="${k}">${PARTS[k]}</button>`).join("")}</div><div class="fb" id="lfb"></div>
+ ${WORDWALL_URL?`<a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${WORDWALL_URL}">Chơi bản Wordwall của tổ</a>`:""}
+ <div class="goal"><b>Em nhớ:</b> tế bào đều có màng tế bào, chất tế bào và nhân; tế bào thực vật có thêm thành tế bào, và thường có lục lạp, không bào lớn.</div></div></div></div>`;
+ $("#kp").onclick=()=>{lab.kind="plant";s3()};$("#ka").onclick=()=>{lab.kind="animal";s3()};
+ $$("#lchips .chip").forEach(c=>c.onclick=()=>{if(c.classList.contains("used"))return;lab.sel=c.dataset.k;$$("#lchips .chip").forEach(x=>x.classList.toggle("sel",x===c))});
+ $$("#cellL [data-part]").forEach(el=>el.addEventListener("click",()=>{
+  if(!lab.sel){$("#lfb").className="fb no";$("#lfb").textContent="Hãy chọn một nhãn trước.";return}
+  const part=el.dataset.part; const fb=$("#lfb");
+  if(part===lab.sel){lab.got[part]=1;fb.className="fb ok";fb.textContent="✅ Đúng: "+PARTS[part];
+   const chip=$(`#lchips [data-k=${part}]`);chip.classList.add("used");chip.classList.remove("sel");lab.sel=null;
+   el.style.filter="drop-shadow(0 0 4px #ff8a1f)";
+   if(Object.keys(lab.got).length===keys.length){fb.textContent="🎉 Gắn đúng tất cả nhãn!";if(!stepDone[3]){stepDone[3]=1;addStar(2);renderSteps()}}}
+  else{fb.className="fb no";fb.textContent="❌ Chưa đúng. Chỗ em chạm không phải “"+PARTS[lab.sel]+"”. Thử lại nhé.";}}));
+}
+function s4(){
+ $("#stepbody").innerHTML=`<div class="card"><h3>Thực hành và vận dụng</h3>
+ <p>Vào <b>Phòng thực hành ảo</b> để quan sát tế bào biểu bì hành tây và tế bào trứng cá như trong SGK Bài 21.</p>
+ <button class="b" onclick="goTab('t3')">🔬 Mở kính hiển vi ảo</button>
+ <h3>Tình huống vận dụng</h3><p>Bạn Nam đặt tiêu bản lên kính, chuyển ngay sang vật kính 40x và vặn ốc to để lấy nét, nhưng hình rất mờ và nghe tiếng “cạch”. Theo em, Nam nên làm gì?</p><div id="q4"></div><div class="fb" id="f4"></div></div>`;
+ const o=[["Dừng lại, quay về vật kính nhỏ (4x/10x), lấy nét rõ rồi mới chuyển 40x và chỉ dùng ốc nhỏ",1],["Vặn ốc to mạnh hơn cho hình rõ",0],["Tăng ánh sáng tối đa rồi vặn tiếp",0],["Bỏ lamen ra cho dễ nhìn",0]];
+ $("#q4").innerHTML=shuffle(o).map(x=>`<button class="opt" data-c="${x[1]}">${x[0]}</button>`).join("");
+ $$("#q4 .opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.c==="1";b.classList.add(ok?"ok":"no");$("#f4").className="fb "+(ok?"ok":"no");$("#f4").textContent=ok?"Đúng! Luôn bắt đầu từ vật kính nhỏ, lấy nét rồi mới đổi sang vật kính lớn; với 40x chỉ chỉnh ốc nhỏ để tránh làm vỡ lam kính.":"Chưa đúng. Hãy nghĩ đến an toàn cho tiêu bản và kính.";
+  if(ok&&!stepDone[4]){stepDone[4]=1;addStar(1);renderSteps()}});
+}
+$("#exp").onclick=()=>{const b=new Blob([JSON.stringify({sao:stars,tuDanhGia:sck})],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tien-do-khtn6.json";a.click()};
+$("#clr").onclick=()=>{LS.d("khtn6_stars");LS.d("khtn6_self");stars=0;sck=[];$("#stars").textContent="⭐ 0";drawSelf()};
+renderSteps();
 
-      /* ---------- Embed / video / link cards ---------- */
-      .embed {
-        position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
-        background: #000; aspect-ratio: 16 / 10;
-      }
-      .embed.tall { aspect-ratio: 4 / 3.1; }
-      .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-      .task-list { margin: 14px 0 0; padding-left: 20px; }
-      .task-list li { margin-bottom: 8px; }
-      .link-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      @media (max-width: 700px) { .link-cards { grid-template-columns: 1fr; } }
-      .link-card {
-        display: block; text-decoration: none; color: var(--ink); background: var(--surface);
-        border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px;
-      }
-      .link-card:hover { border-color: var(--accent); }
-      .link-card h3 { font-size: 1.02rem; margin-bottom: 6px; color: var(--accent); }
-      .link-card p { font-size: .92rem; color: var(--muted); margin: 0; }
-      .link-card .go { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--accent); font-size: .9rem; }
+/* ============ 2. HÌNH MINH HỌA ============ */
+const MP=[["thikinh","Thị kính","Nơi mắt nhìn vào; phóng đại ảnh của vật kính (thường 10x)."],["ong","Ống kính","Nối thị kính với vật kính."],["vatkinh","Vật kính","Các thấu kính 4x, 10x, 40x phóng đại vật; gắn trên đĩa quay."],["dia","Đĩa quay","Xoay để đổi vật kính."],["ban","Bàn kính","Đặt tiêu bản; có kẹp giữ lam kính."],["guong","Gương/đèn","Chiếu sáng tiêu bản."],["oc1","Ốc to","Điều chỉnh thô để thấy hình (dùng với vật kính nhỏ)."],["oc2","Ốc nhỏ","Điều chỉnh tinh để hình rõ nét (dùng với 40x)."],["chan","Chân và thân kính","Giữ vững kính."]];
+$("#msvg").innerHTML=`<svg viewBox="0 0 280 330" width="100%"><g id="mp">
+<rect id="m_chan" x="40" y="294" width="170" height="22" rx="8" fill="#455a64"/><rect x="150" y="70" width="28" height="228" rx="10" fill="#607d8b" id="m_chan2"/>
+<rect id="m_guong" x="88" y="270" width="56" height="16" rx="6" fill="#ffd23f" stroke="#c79a00"/>
+<rect id="m_ban" x="60" y="196" width="130" height="10" rx="3" fill="#90a4ae"/><rect x="78" y="190" width="30" height="6" fill="#cfd8dc"/>
+<rect id="m_vatkinh" x="86" y="150" width="14" height="34" rx="3" fill="#37474f"/><rect x="108" y="150" width="14" height="28" rx="3" fill="#546e7a"/>
+<ellipse id="m_dia" cx="104" cy="146" rx="36" ry="8" fill="#78909c"/>
+<rect id="m_ong" x="88" y="70" width="34" height="76" rx="6" fill="#78909c"/>
+<rect id="m_thikinh" x="92" y="30" width="26" height="42" rx="6" fill="#263238"/>
+<circle id="m_oc1" cx="176" cy="150" r="14" fill="#ff8a1f" stroke="#a05400" stroke-width="2"/><circle id="m_oc2" cx="176" cy="150" r="6" fill="#fff" stroke="#a05400" stroke-width="2"/></g></svg>`;
+const mapId={thikinh:"m_thikinh",ong:"m_ong",vatkinh:"m_vatkinh",dia:"m_dia",ban:"m_ban",guong:"m_guong",oc1:"m_oc1",oc2:"m_oc2",chan:"m_chan"};
+$("#mleg").innerHTML=MP.map((p,i)=>`<span data-k="${p[0]}">${i+1}. ${p[1]}</span>`).join("");
+$$("#mleg span").forEach(s=>{const on=()=>{$$("#mleg span").forEach(x=>x.classList.toggle("on",x===s));$$("#mp *").forEach(e=>e.style.filter="");const e=$("#"+mapId[s.dataset.k]);if(e)e.style.filter="drop-shadow(0 0 5px #ff8a1f) brightness(1.5)";$("#minfo").innerHTML="<b>"+MP.find(p=>p[0]===s.dataset.k)[1]+":</b> "+MP.find(p=>p[0]===s.dataset.k)[2]};s.onmouseenter=on;s.onclick=on});
+$("#plantsvg").innerHTML="<b>Tế bào thực vật</b>"+cellSVG("plant","pl2").replace(/class="hs"/g,"");
+$("#animsvg").innerHTML="<b>Tế bào động vật</b>"+cellSVG("animal","an2").replace(/class="hs"/g,"");
+$("#storysvg").innerHTML=`<svg viewBox="0 0 760 170" width="100%">${[["1","Tách vảy hành, cắt ô 7–8 mm, bóc lớp biểu bì mỏng"],["2","Đặt lên giọt nước cất trên lam kính"],["3","Đậy lamen nghiêng một cạnh, thấm nước thừa"],["4","Đặt lên bàn kính: 10x rồi 40x"]].map((s,i)=>{const x=10+i*188;return `<g transform="translate(${x},6)"><rect width="176" height="156" rx="12" fill="#eaf6f0" stroke="#177a60"/><circle cx="20" cy="20" r="13" fill="#0f5e4a"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">${s[0]}</text>
+${i==0?`<path d="M50 80c10-26 60-26 72 4-8 28-56 36-72-4z" fill="#f3e2f0" stroke="#b5528a"/><path d="M92 54l22 14" stroke="#6a4c93" stroke-width="3"/>`:""}
+${i==1?`<rect x="30" y="74" width="116" height="26" rx="3" fill="#cfe8f5" stroke="#6aa8c5"/><ellipse cx="88" cy="87" rx="26" ry="8" fill="#9fd4ec"/><rect x="62" y="40" width="8" height="28" rx="3" fill="#8a8a8a"/><circle cx="66" cy="72" r="3" fill="#6aa8c5"/>`:""}
+${i==2?`<rect x="30" y="80" width="116" height="26" rx="3" fill="#cfe8f5" stroke="#6aa8c5"/><path d="M46 80L150 60 150 72 46 90z" fill="#e6f6ff" stroke="#6aa8c5"/>`:""}
+${i==3?`<rect x="60" y="40" width="20" height="40" fill="#37474f"/><rect x="44" y="84" width="92" height="9" fill="#90a4ae"/><rect x="62" y="80" width="40" height="5" fill="#cfe8f5"/><text x="88" y="118" text-anchor="middle" font-size="12" fill="#0f5e4a">4x → 10x → 40x</text>`:""}
+<foreignObject x="6" y="${i==3?126:112}" width="164" height="50"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;line-height:1.25;color:#14302a">${s[1]}</div></foreignObject></g>`}).join("")}</svg>`;
+$("#shapesvg").innerHTML=`<svg viewBox="0 0 760 120" width="100%"><g font-size="12" text-anchor="middle" fill="#14302a">
+<circle cx="70" cy="48" r="32" fill="#ffb347" stroke="#c9741a" stroke-width="3"/><text x="70" y="104">Tế bào trứng (hình cầu)</text>
+<g transform="translate(190,10)"><ellipse cx="50" cy="38" rx="42" ry="28" fill="#d4474a" stroke="#8b1d20" stroke-width="3"/><ellipse cx="50" cy="38" rx="16" ry="10" fill="#b02f33"/></g><text x="240" y="104">Hồng cầu (đĩa lõm)</text>
+<g transform="translate(350,8)" stroke="#6a4c93" stroke-width="3" fill="none"><path d="M50 40L10 6M50 40L90 8M50 40L8 70M50 40L92 74"/><circle cx="50" cy="40" r="14" fill="#b196d9"/></g><text x="400" y="104">Tế bào thần kinh (nhánh)</text>
+<polygon points="520,48 540,12 580,12 600,48 580,84 540,84" fill="#d7efc7" stroke="#4f8f3a" stroke-width="3"/><circle cx="560" cy="48" r="9" fill="#e8b3d0"/><text x="560" y="104">Biểu bì (nhiều cạnh)</text>
+<ellipse cx="690" cy="48" rx="46" ry="14" fill="#e2d1f2" stroke="#6a4c93" stroke-width="3"/><text x="690" y="104">Tế bào cơ trơn (thoi)</text></g></svg>`;
 
-      /* ---------- Quiz ---------- */
-      .quiz-q { border-top: 1px solid var(--line); padding: 18px 0 6px; }
-      .quiz-q:first-of-type { border-top: none; padding-top: 4px; }
-      .quiz-q h3 { font-size: 1rem; margin-bottom: 12px; }
-      .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-      @media (max-width: 560px) { .quiz-opts { grid-template-columns: 1fr; } }
-      .quiz-opt {
-        text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-        border-radius: 10px; padding: 11px 14px; font-size: .94rem; font-weight: 600; min-height: 46px;
-      }
-      .quiz-opt:hover:not(:disabled) { border-color: var(--accent); }
-      .quiz-opt.correct { border-color: var(--neutral); background: var(--neutral-soft); box-shadow: inset 0 0 0 1px var(--neutral); }
-      .quiz-opt.wrong { border-color: var(--acid); background: var(--acid-soft); box-shadow: inset 0 0 0 1px var(--acid); }
-      .quiz-opt:disabled { cursor: default; opacity: .92; }
-      .quiz-exp { display: none; margin-top: 10px; font-size: .92rem; background: var(--surface-2); border-radius: 10px; padding: 10px 14px; }
-      .quiz-exp.show { display: block; }
-      .quiz-score { font-weight: 800; font-size: 1.05rem; margin: 6px 0 14px; }
-      .quiz-final { display: none; margin-top: 16px; border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); font-weight: 600; }
-      .quiz-final.show { display: block; }
+/* ============ 3. KÍNH HIỂN VI ẢO ============ */
+function hash(a,b,s){let h=(Math.imul(a|0,374761393)+Math.imul(b|0,668265263)+Math.imul(s|0,2246822519))>>>0;h=Math.imul(h^(h>>>13),1274126177)>>>0;return((h^(h>>>16))>>>0)/4294967295}
+const SL={
+ hanh:{name:"Biểu bì vảy hành tây",need:40,best:2,pitch:{x:96,y:36},
+  cell(r,c){const w=96,h=36;return{x:c*w+(r&1?w/2:0),y:r*h,w:w,h:h,nx:(hash(r,c,3)-.5)*30,ny:(hash(r,c,4)-.5)*8}},
+  targets(ox,oy){const out=[];const r0=Math.round(oy/36),c0=Math.round(ox/96);for(let r=r0-2;r<=r0+2;r++)for(let c=c0-3;c<=c0+3;c++){const k=this.cell(r,c);out.push([k.x+k.nx,k.y+k.ny])}return out},
+  info:"Tế bào hình chữ nhật/nhiều cạnh xếp sát nhau thành một lớp mỏng. Ở 40x thấy rõ nhân và thành tế bào."},
+ trung:{name:"Tế bào trứng cá",need:10,best:-2,
+  cell(r,c){const p=78;return{x:c*p+(r&1?p/2:0)+(hash(r,c,1)-.5)*10,y:r*p*.87+(hash(r,c,2)-.5)*10,r:34+hash(r,c,3)*4}},
+  targets(ox,oy){const out=[];const r0=Math.round(oy/68),c0=Math.round(ox/78);for(let r=r0-2;r<=r0+2;r++)for(let c=c0-3;c<=c0+3;c++){const k=this.cell(r,c);out.push([k.x,k.y])}return out},
+  info:"Tế bào trứng cá hình cầu, rất lớn, rời nhau; quan sát được cả bằng mắt thường hoặc kính lúp. Không thấy thành tế bào."},
+ nm:{name:"Tế bào niêm mạc má người",need:40,best:0,
+  cell(r,c){const p=86;return{x:c*p+(r&1?p/2:0)+(hash(r,c,1)-.5)*26,y:r*p*.9+(hash(r,c,2)-.5)*26,rad:34+hash(r,c,3)*8,nx:(hash(r,c,4)-.5)*14,ny:(hash(r,c,5)-.5)*14}},
+  targets(ox,oy){const out=[];const r0=Math.round(oy/77),c0=Math.round(ox/86);for(let r=r0-2;r<=r0+2;r++)for(let c=c0-3;c<=c0+3;c++){const k=this.cell(r,c);out.push([k.x+k.nx,k.y+k.ny])}return out},
+  info:"Tế bào động vật: không có thành tế bào, hình dạng không đều, nhân nhỏ ở giữa (tiêu bản nhuộm xanh methylene)."}
+};
+const M={slide:"",mag:4,ox:0,oy:0,flags:{},crash:false,snaps:[]};
+const cv=$("#cv"),ctx=cv.getContext("2d"),W=560,H=560;
+function drawSpec(){
+ ctx.setTransform(1,0,0,1,0,0);
+ const lightPct=+$("#light").value; ctx.fillStyle="#fffbe8";ctx.fillRect(0,0,W,H);
+ if(!M.slide) return;
+ const sc=M.mag/10,sl=SL[M.slide];
+ ctx.setTransform(sc,0,0,sc,W/2-M.ox*sc,H/2-M.oy*sc);
+ const x0=M.ox-W/2/sc-120,x1=M.ox+W/2/sc+120,y0=M.oy-H/2/sc-80,y1=M.oy+H/2/sc+80;
+ const wall=(1.4+sc*.9)/sc;
+ if(M.slide==="hanh"){
+  const r0=Math.floor(y0/36),r1=Math.ceil(y1/36),c0=Math.floor(x0/96)-1,c1=Math.ceil(x1/96)+1;
+  for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const k=sl.cell(r,c),w=k.w/2,h=k.h/2;
+   ctx.beginPath();ctx.rect(k.x-w,k.y-h,2*w,2*h);
+   ctx.fillStyle="rgba(250,236,246,.7)";ctx.fill();ctx.lineWidth=wall;ctx.strokeStyle="#a8588a";ctx.stroke();
+   if(sc>=.9){ctx.beginPath();ctx.arc(k.x+k.nx,k.y+k.ny,4.2,0,7);ctx.fillStyle="#d79ec0";ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle="#8d4573";ctx.stroke();
+    if(sc>=3){ctx.beginPath();ctx.arc(k.x+k.nx+.8,k.y+k.ny-.6,1.3,0,7);ctx.fillStyle="#7a2f5e";ctx.fill();
+     for(let i=0;i<6;i++){ctx.fillStyle="rgba(190,150,175,.6)";ctx.fillRect(k.x+(hash(r,c,10+i)-.5)*w*1.4,k.y+(hash(r,c,20+i)-.5)*h*1.3,.9,.9)}}}}
+ }else if(M.slide==="trung"){
+  const r0=Math.floor(y0/68)-1,r1=Math.ceil(y1/68)+1,c0=Math.floor(x0/78)-1,c1=Math.ceil(x1/78)+1;
+  for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const k=sl.cell(r,c);
+   const g=ctx.createRadialGradient(k.x-k.r*.3,k.y-k.r*.3,k.r*.1,k.x,k.y,k.r);g.addColorStop(0,"#ffd08a");g.addColorStop(.6,"#ff9a2e");g.addColorStop(1,"#d9601a");
+   ctx.beginPath();ctx.arc(k.x,k.y,k.r,0,7);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=wall*.8;ctx.strokeStyle="rgba(160,70,10,.7)";ctx.stroke();
+   ctx.beginPath();ctx.arc(k.x-k.r*.35,k.y-k.r*.4,k.r*.18,0,7);ctx.fillStyle="rgba(255,255,255,.55)";ctx.fill();
+   if(sc>=1.8)for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(k.x+(hash(r,c,30+i)-.5)*k.r*1.2,k.y+(hash(r,c,40+i)-.5)*k.r*1.2,2+hash(r,c,50+i)*3,0,7);ctx.fillStyle="rgba(255,225,150,.55)";ctx.fill()}}
+ }else{
+  const r0=Math.floor(y0/77)-1,r1=Math.ceil(y1/77)+1,c0=Math.floor(x0/86)-1,c1=Math.ceil(x1/86)+1;
+  for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const k=sl.cell(r,c);ctx.beginPath();
+   for(let i=0;i<=9;i++){const a=i/9*6.2832,rr=k.rad*(.8+.25*hash(r,c,60+i%9));const px=k.x+Math.cos(a)*rr,py=k.y+Math.sin(a)*rr*.85;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}
+   ctx.closePath();ctx.fillStyle="rgba(205,225,240,.5)";ctx.fill();ctx.lineWidth=Math.max(.6/sc,wall*.5);ctx.strokeStyle="rgba(110,130,170,.8)";ctx.stroke();
+   if(sc>=.9){ctx.beginPath();ctx.arc(k.x+k.nx,k.y+k.ny,5.5,0,7);ctx.fillStyle="#4a5fa8";ctx.fill();ctx.lineWidth=.6;ctx.strokeStyle="#2c3a78";ctx.stroke()}}
+ }
+}
+function focusState(){
+ const fv=+$("#coarse").value+(+$("#fine").value-50)/10;
+ const best={4:30,10:42,40:55}[M.mag]+(M.slide?SL[M.slide].best:0);
+ const err=Math.abs(fv-best),k={4:.5,10:.9,40:1.8}[M.mag];
+ return{fv,best,blur:Math.min(12,err*k),sharp:err*k<=.6,crash:M.mag===40&&fv>best+6};
+}
+function renderScope(){
+ const f=focusState(),br=.35+(+$("#light").value)/100*0.85,ct=+$("#light").value>92?.75:1;
+ drawSpec();
+ const css=`blur(${f.blur.toFixed(1)}px) brightness(${br.toFixed(2)}) contrast(${ct})`;
+ cv.style.filter=css; cv.dataset.f=css;
+ $("#warn").style.display=f.crash&&M.slide?"block":"none"; if(f.crash&&M.slide)M.crash=true;
+ $("#cv1").textContent=$("#coarse").value;$("#cv2").textContent=$("#fine").value;$("#cv3").textContent=$("#light").value;
+ const um=Math.round(560/(M.mag/10)*1/ (M.mag===40?1:1));
+ $("#fov").textContent=M.slide?`Vật kính ${M.mag}x · thị kính 10x · phóng đại ${M.mag*10} lần · ${f.sharp?"✅ hình rõ nét":"🔎 hình chưa rõ – chỉnh ốc"}`:"Chọn tiêu bản để bắt đầu.";
+ checkMissions(f);
+}
+function targetsOK(){const sl=SL[M.slide];return sl.targets(M.ox,M.oy).some(t=>Math.hypot((t[0]-M.ox)*M.mag/10,(t[1]-M.oy)*M.mag/10)<70)}
+const MIS=["Chọn một tiêu bản","Dùng vật kính nhỏ (4x hoặc 10x), lấy nét cho hình rõ","Chuyển sang vật kính lớn đúng yêu cầu và lấy nét rõ (không để chạm lam kính)","Đưa nhân (hoặc một tế bào trứng) vào giữa vòng tròn","Bấm “Chụp” để ghi hình vào bảng thu hoạch"];
+function checkMissions(f){
+ const F=M.flags; if(M.slide)F[0]=1;
+ if(M.slide&&F[0]&&(M.mag===4||M.mag===10)&&f.sharp)F[1]=1;
+ if(M.slide&&F[1]&&M.mag===SL[M.slide].need&&f.sharp&&!f.crash)F[2]=1;
+ const ready=M.slide&&F[2]&&M.mag===SL[M.slide].need&&f.sharp&&targetsOK(); if(ready)F[3]=1;
+ $("#mis").innerHTML=MIS.map((m,i)=>`<li class="${F[i]?"done":""}">${m}</li>`).join("");
+ $("#snap").disabled=!ready;
+ $("#mfb").textContent=M.slide?SL[M.slide].info+(SL[M.slide].need===10?" (Tiêu bản này chỉ cần vật kính 10x.)":""):"";
+}
+$("#slsel").onchange=e=>{M.slide=e.target.value;M.ox=M.oy=0;M.flags={};M.crash=false;$("#mag [data-m=\"4\"]").click();$("#coarse").value=5;$("#fine").value=50;renderScope()};
+$$("#mag button").forEach(b=>b.onclick=()=>{M.mag=+b.dataset.m;$$("#mag button").forEach(x=>x.classList.toggle("on",x===b));renderScope()});
+["coarse","fine","light"].forEach(i=>$("#"+i).addEventListener("input",renderScope));
+$$("[data-mv]").forEach(b=>b.onclick=()=>{const d=40/(M.mag/10),m=b.dataset.mv;if(m==="l")M.ox-=d;if(m==="r")M.ox+=d;if(m==="u")M.oy-=d;if(m==="d")M.oy+=d;renderScope()});
+let drag=null;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const rect=cv.getBoundingClientRect(),k=W/rect.width,sc=M.mag/10;M.ox-=(e.clientX-drag[0])*k/sc;M.oy-=(e.clientY-drag[1])*k/sc;drag=[e.clientX,e.clientY];renderScope()});
+cv.addEventListener("pointerup",()=>drag=null);cv.addEventListener("pointercancel",()=>drag=null);
+$("#snap").onclick=()=>{const url=cv.toDataURL("image/png");M.snaps.push({n:SL[M.slide].name+" – "+M.mag+"x",url,f:cv.dataset.f});
+ if(!M.flags[4]){M.flags[4]=1;addStar(M.crash?2:3)}
+ $("#gal").innerHTML=M.snaps.map(s=>`<div class="th"><div class="ring"><img src="${s.url}" style="filter:${s.f}" alt="${s.n}"></div>${s.n}</div>`).join("");checkMissions(focusState())};
+$("#chk").onclick=()=>{
+ const n=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+ const has=(id,ws)=>ws.every(w=>n($(id).value).includes(w));
+ const a=has("#h1",["thanh","chat","nhan"]), b=has("#h2",["mang"]), c=has("#t1x",["chat"])||has("#t1x",["noan"]), d=n($("#t2x").value).includes("thanh")||n($("#t2x").value).includes("nhan");
+ const r=[];if(!a)r.push("Hành tây quan sát được: thành tế bào, chất tế bào, nhân.");if(!b)r.push("Hành tây không quan sát rõ: màng tế bào (sát thành, rất mỏng).");
+ if(!c)r.push("Trứng cá quan sát được: cả tế bào hình cầu, có chất tế bào (noãn hoàng) màu cam.");if(!d)r.push("Trứng cá không quan sát được thành tế bào hay nhân rõ ràng.");
+ $("#chkfb").className="fb "+(r.length?"no":"ok");$("#chkfb").innerHTML=r.length?"Em xem lại nhé:<br>• "+r.join("<br>• ")+"<br><span class=hint>(Đáp án chỉ để gợi ý, em đối chiếu thêm với hình quan sát của mình.)</span>":"🎉 Bảng thu hoạch hợp lý! Câu hỏi: thành phần chung là chất tế bào và màng; thành tế bào và hình dạng giúp phân biệt hành tây với trứng cá.";
+ if(!r.length)addStar(1)};
+renderScope();
 
-      /* ---------- Hướng dẫn / nguồn ---------- */
-      .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      @media (max-width: 820px) { .guide-grid { grid-template-columns: 1fr; } }
-      .guide-grid .card h3 { margin-bottom: 10px; font-size: 1.02rem; }
-      .guide-grid ul { margin: 0; padding-left: 19px; font-size: .94rem; }
-      .guide-grid li { margin-bottom: 8px; }
-      .src-list { margin: 0; padding-left: 20px; }
-      .src-list li { margin-bottom: 10px; }
-      footer { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: .9rem; }
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <header class="top">
-        <p class="crumb">Học liệu số dùng chung · Môn Khoa học tự nhiên · Lớp 8</p>
-        <h1 class="title">Thí nghiệm ảo Acid – Base – Thang pH</h1>
-        <p class="subtitle">Học liệu tương tác và mô phỏng: học sinh trực tiếp thao tác thí nghiệm ảo — đo pH, thử chất chỉ thị, pha loãng và trung hoà — quan sát hiện tượng và rút ra kết luận, thay thế và bổ trợ cho thí nghiệm thật với hoá chất ăn mòn trong phòng thực hành.</p>
-        <div class="chips">
-          <span class="chip">Nhóm giáo viên: <b>Lê Minh Khuê - Nguyễn Thị Sự</b></span>
-          <span class="chip">Đơn vị: <b>Trường THCS Võ Thị Sáu, Hải Phòng</b></span>
-          <span class="chip">Loại học liệu: <b>Tương tác và mô phỏng (2.3)</b></span>
-          <span class="chip">Năm học: <b>2026 – 2027</b></span>
-        </div>
-      </header>
+/* ============ 4. KIỂM TRA ============ */
+const QS=[
+ {t:"mc",q:"Đơn vị cấu trúc và chức năng cơ bản của sự sống là gì?",o:["Tế bào","Mô","Cơ quan","Phân tử"],a:0,e:"Mọi sinh vật (trừ virus) đều cấu tạo từ tế bào."},
+ {t:"mc",q:"Tế bào nào dưới đây có thể quan sát bằng mắt thường hoặc kính lúp?",o:["Tế bào trứng cá","Tế bào biểu bì hành tây","Tế bào vi khuẩn","Tế bào hồng cầu"],a:0,e:"Tế bào trứng có kích thước lớn nên nhìn được bằng mắt thường."},
+ {t:"mc",q:"Khi quan sát tiêu bản biểu bì hành tây, em đặt tiêu bản lên bàn kính rồi dùng vật kính nào trước?",o:["Vật kính nhỏ (10x)","Vật kính 40x","Vật kính nào cũng được","Bỏ vật kính, chỉ dùng thị kính"],a:0,e:"Luôn lấy nét ở vật kính nhỏ trước rồi mới chuyển sang 40x."},
+ {t:"mc",q:"Thành phần nào có ở tế bào thực vật nhưng không có ở tế bào động vật?",o:["Thành tế bào","Màng tế bào","Chất tế bào","Nhân"],a:0,e:"Thành tế bào (và lục lạp ở phần xanh) chỉ có ở tế bào thực vật."},
+ {t:"tf",q:"Ở vật kính 40x, chỉ dùng ốc nhỏ để lấy nét và không dùng ốc to.",a:true,e:"Dùng ốc to ở 40x dễ làm vật kính chạm, vỡ lam kính."},
+ {t:"tf",q:"Em có thể thấy nhân trong tế bào biểu bì hành tây khi quan sát ở vật kính 40x.",a:true,e:"Đúng, nhân là chấm tròn rõ hơn trong chất tế bào."},
+ {t:"tf",q:"Tế bào hành tây và tế bào trứng cá có hình dạng và kích thước giống hệt nhau.",a:false,e:"Tế bào hành tây nhiều cạnh, xếp sát nhau và nhỏ hơn; trứng cá hình cầu, lớn, rời nhau."},
+ {t:"mc",q:"Lamen (lá kính mỏng) được đậy lên tiêu bản nhằm mục đích gì?",o:["Giữ tiêu bản phẳng, hạn chế bọt khí và bảo vệ vật kính","Làm tế bào to hơn","Nhuộm màu tế bào","Làm khô tiêu bản"],a:0,e:"Lamen làm mẫu mỏng phẳng và bảo vệ mẫu."},
+ {t:"order",q:"Sắp xếp các bước làm tiêu bản biểu bì hành tây theo thứ tự đúng:",items:["Tách một vảy hành, bóc lớp biểu bì mỏng","Đặt lớp biểu bì lên giọt nước cất trên lam kính","Đậy lamen, thấm nước thừa bằng giấy thấm","Đặt lên bàn kính, quan sát ở 10x rồi 40x"],e:"Trình tự theo SGK Bài 21."},
+ {t:"mc",q:"Đặc điểm nào giúp phân biệt tế bào biểu bì hành tây với tế bào niêm mạc má người?",o:["Có thành tế bào, các tế bào xếp sát nhau","Có nhân","Có chất tế bào","Có kích thước rất nhỏ"],a:0,e:"Cả hai đều có nhân và chất tế bào; thành tế bào là đặc điểm phân biệt."}
+];
+let qstate;
+function renderQuiz(){
+ qstate={done:0,score:0,order:[]};
+ $("#quiz").innerHTML=QS.map((q,i)=>{
+  let body="";
+  if(q.t==="mc"){const idx=shuffle(q.o.map((_,k)=>k));q._idx=idx;body=idx.map(k=>`<button class="opt" data-i="${i}" data-k="${k}">${q.o[k]}</button>`).join("")}
+  else if(q.t==="tf")body=`<button class="opt" data-i="${i}" data-k="1">Đúng</button><button class="opt" data-i="${i}" data-k="0">Sai</button>`;
+  else body=`<div class="chips" id="oi${i}">${shuffle(q.items.map((_,k)=>k)).map(k=>`<button class="chip" data-i="${i}" data-k="${k}">${q.items[k]}</button>`).join("")}</div><div class="hint" id="oo${i}">Bấm các bước theo thứ tự: </div><button class="b alt" data-reset="${i}">Làm lại</button>`;
+  return `<div class="card" id="q${i}"><b>Câu ${i+1}.</b> ${q.q}${body}<div class="fb" id="fq${i}"></div></div>`}).join("")+`<div class="card" style="text-align:center"><div id="qres" style="font-size:20px;font-weight:800;color:var(--g)">Điểm: 0/10</div><button class="b" id="qre">Làm lại (đổi thứ tự đáp án)</button></div>`;
+ $$("#quiz .opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,q=QS[i];if(qstate.order[i]!==undefined)return;
+  const k=+b.dataset.k;const ok=q.t==="mc"?k===q.a:(k===1)===q.a;fin(i,ok,b)});
+ $$("#quiz .chips .chip").forEach(c=>c.onclick=()=>{const i=+c.dataset.i;if(qstate.order[i]!==undefined||c.classList.contains("used"))return;
+  const sel=qstate["s"+i]=(qstate["s"+i]||[]);sel.push(+c.dataset.k);c.classList.add("used");$("#oo"+i).textContent="Em đã chọn "+sel.length+"/"+QS[i].items.length+" bước: "+sel.map(k=>QS[i].items[k].split(",")[0]).join(" → ");
+  if(sel.length===QS[i].items.length){const ok=sel.every((k,j)=>k===j);fin(i,ok)}});
+ $$("[data-reset]").forEach(b=>b.onclick=()=>{const i=+b.dataset.reset;if(qstate.order[i]!==undefined)return;qstate["s"+i]=[];$$(`#oi${i} .chip`).forEach(c=>c.classList.remove("used"));$("#oo"+i).textContent="Bấm các bước theo thứ tự: "});
+ $("#qre").onclick=renderQuiz;
+}
+function fin(i,ok,btn){const q=QS[i];qstate.order[i]=ok;qstate.done++;if(ok)qstate.score++;
+ if(btn)btn.classList.add(ok?"ok":"no");
+ if(q.t==="mc"&&!ok){const right=$(`#q${i} [data-k="${q.a}"]`);if(right)right.classList.add("ok")}
+ $("#fq"+i).className="fb "+(ok?"ok":"no");$("#fq"+i).textContent=(ok?"✅ Đúng. ":"❌ Chưa đúng. ")+q.e;
+ $("#qres").textContent="Điểm: "+qstate.score+"/10"+(qstate.done===QS.length?(qstate.score>=9?" — Xuất sắc! 🏆":qstate.score>=7?" — Khá tốt!":" — Em ôn lại phần Tự học nhé"):"");
+ if(qstate.done===QS.length&&qstate.score>=8)addStar(2)}
+renderQuiz();
+$$(".rb").forEach(s=>s.onchange=()=>{const t=$$(".rb").reduce((a,x)=>a+ +x.value,0);$("#rtot").textContent=t;$("#rlv").textContent=t>=9?"Mức Tốt":t>=7?"Mức Khá":t>=5?"Mức Đạt":"Chưa đạt – cần luyện thêm"});
 
-      <nav class="toc" aria-label="Mục lục">
-        <a href="#dinh-danh">Thông tin học liệu</a>
-        <a href="#kien-thuc">Kiến thức cốt lõi</a>
-        <a href="#phong-lab">Phòng thí nghiệm ảo</a>
-        <a href="#phet">Mô phỏng PhET</a>
-        <a href="#video">Video thí nghiệm</a>
-        <a href="#luyen-tap">Luyện tập</a>
-        <a href="#huong-dan">Hướng dẫn khai thác</a>
-        <a href="#nguon">Nguồn &amp; bản quyền</a>
-      </nav>
-
-      <!-- ============ 1. THÔNG TIN HỌC LIỆU ============ -->
-      <section id="dinh-danh">
-        <div class="sec-head"><span class="sec-num">1</span><h2>Thông tin học liệu</h2></div>
-        <div class="grid-2">
-          <div class="card">
-            <table class="meta">
-              <tr><th>Tên học liệu</th><td>Thí nghiệm ảo Acid – Base – Thang pH</td></tr>
-              <tr><th>Loại học liệu</th><td>Học liệu tương tác và mô phỏng (mục 2.3)</td></tr>
-              <tr><th>Môn học / cấp / lớp</th><td>Khoa học tự nhiên — THCS — Lớp 8</td></tr>
-              <tr><th>Chủ đề, bài học</th><td>Chủ đề Acid – Base – Thang pH (các bài: Acid; Base; Thang pH)</td></tr>
-              <tr><th>Nhóm giáo viên</th><td>Lê Minh Khuê - Nguyễn Thị Sự</td></tr>
-              <tr><th>Đơn vị</th><td>Trường THCS Võ Thị Sáu, phường An Biên, thành phố Hải Phòng</td></tr>
-              <tr><th>Đối tượng sử dụng</th><td>Học sinh lớp 8; giáo viên môn Khoa học tự nhiên</td></tr>
-              <tr><th>Căn cứ xây dựng</th><td>Công văn số 5158/SGDĐT-GDTrH ngày 15/8/2026 của Sở Giáo dục và Đào tạo Hải Phòng về hướng dẫn xây dựng học liệu số dùng chung năm học 2026–2027</td></tr>
-            </table>
-          </div>
-          <div class="card">
-            <h3 style="margin-bottom:10px;">Mục đích sử dụng</h3>
-            <p>Hỗ trợ dạy và học các bài Acid, Base và Thang pH: học sinh được thao tác thí nghiệm nhiều lần trong môi trường an toàn, không dùng hoá chất thật; giáo viên dùng để minh họa trên lớp, tổ chức hoạt động nhóm hoặc giao cho học sinh tự học, tự luyện ở nhà.</p>
-            <h3 style="margin:16px 0 10px;">Yêu cầu cần đạt</h3>
-            <ul class="goals">
-              <li>Nêu được khái niệm acid, base; nhận biết được một số acid, base thông dụng trong đời sống (giấm ăn, nước chanh, nước vôi trong, xà phòng…).</li>
-              <li>Trình bày được tính chất của dung dịch acid, base qua sự đổi màu chất chỉ thị: quỳ tím, phenolphtalein, giấy pH.</li>
-              <li>Nêu được thang pH (từ 0 đến 14) và ý nghĩa của giá trị pH trong việc xác định môi trường của dung dịch.</li>
-              <li>Thực hiện được thí nghiệm xác định pH của một số dung dịch, thí nghiệm pha loãng và phản ứng trung hoà; quan sát, ghi chép và rút ra kết luận.</li>
-              <li>Vận dụng kiến thức về pH để giải thích hiện tượng thực tiễn: bón vôi khử chua cho đất, vai trò của acid trong dạ dày, tác hại của mưa acid.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ 2. KIẾN THỨC CỐT LÕI ============ -->
-      <section id="kien-thuc">
-        <div class="sec-head"><span class="sec-num">2</span><h2>Kiến thức cốt lõi</h2></div>
-        <p class="sec-desc">Tóm tắt những nội dung cần nắm trước khi vào phòng thí nghiệm ảo. Mở sách giáo khoa Khoa học tự nhiên 8, các bài Acid, Base và Thang pH để đối chiếu chi tiết.</p>
-
-        <div class="concept-grid">
-          <div class="concept acid">
-            <h3><span class="dot"></span>Acid</h3>
-            <p>Dung dịch acid làm <b>quỳ tím chuyển sang màu đỏ</b>. Ví dụ: hydrochloric acid (HCl) trong phòng thí nghiệm và trong dịch vị dạ dày; acetic acid trong giấm ăn; citric acid trong quả chanh.</p>
-          </div>
-          <div class="concept base">
-            <h3><span class="dot"></span>Base</h3>
-            <p>Dung dịch base (dung dịch kiềm) làm <b>quỳ tím chuyển sang màu xanh</b>, làm <b>phenolphtalein chuyển sang màu hồng</b>. Ví dụ: sodium hydroxide (NaOH), nước vôi trong Ca(OH)<sub>2</sub>.</p>
-          </div>
-          <div class="concept neut">
-            <h3><span class="dot"></span>Phản ứng trung hoà</h3>
-            <p>Acid tác dụng với base tạo thành muối và nước:<br /><span class="formula">HCl + NaOH → NaCl + H<sub>2</sub>O</span><br />Ứng dụng: bón vôi khử chua đất, thuốc chữa đau dạ dày do thừa acid.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-bottom:12px;">Thang pH — thước đo độ acid, base của dung dịch</h3>
-          <div class="scale-wrap">
-            <div class="scale" id="phScaleBar" aria-label="Thang pH từ 0 đến 14"></div>
-            <div class="scale-zones">
-              <span class="z-acid">Môi trường acid (pH &lt; 7)</span>
-              <span class="z-neut">Trung tính</span>
-              <span class="z-base">Môi trường base (pH &gt; 7)</span>
-            </div>
-            <p class="scale-examples">Ví dụ: nước chanh pH ≈ 2 · cà phê pH ≈ 5 · nước tinh khiết pH = 7 · nước xà phòng pH ≈ 10 · nước vôi trong pH ≈ 12. Giá trị pH càng nhỏ, tính acid càng mạnh; pH càng lớn, tính base càng mạnh.</p>
-          </div>
-
-          <h3 style="margin:20px 0 6px;">Sự đổi màu của chất chỉ thị theo môi trường</h3>
-          <div class="table-scroll">
-            <table class="ind">
-              <thead>
-                <tr><th>Chất chỉ thị</th><th>Môi trường acid</th><th>Môi trường trung tính</th><th>Môi trường base</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><b>Quỳ tím</b></td>
-                  <td><span class="swatch" style="background:#d63a2a"></span>Chuyển sang màu đỏ</td>
-                  <td><span class="swatch" style="background:#7d4fa6"></span>Không đổi màu (tím)</td>
-                  <td><span class="swatch" style="background:#2057c9"></span>Chuyển sang màu xanh</td>
-                </tr>
-                <tr>
-                  <td><b>Phenolphtalein</b></td>
-                  <td><span class="swatch" style="background:#f4f6f4"></span>Không màu</td>
-                  <td><span class="swatch" style="background:#f4f6f4"></span>Không màu</td>
-                  <td><span class="swatch" style="background:#ef6ea4"></span>Chuyển sang màu hồng</td>
-                </tr>
-                <tr>
-                  <td><b>Giấy pH (chỉ thị vạn năng)</b></td>
-                  <td><span class="swatch" style="background:#f08c00"></span>Đỏ → cam → vàng</td>
-                  <td><span class="swatch" style="background:#43a047"></span>Xanh lá (pH = 7)</td>
-                  <td><span class="swatch" style="background:#5e35b1"></span>Xanh dương → tím</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="note-box"><b>Lưu ý an toàn:</b> Trong phòng thí nghiệm thật, tuyệt đối không nếm, không ngửi trực tiếp hoá chất; acid và base đậm đặc gây bỏng, ăn mòn. Thí nghiệm ảo trong trang này giúp em luyện tập an toàn trước khi thao tác thật.</div>
-        </div>
-      </section>
-
-      <!-- ============ 3. PHÒNG THÍ NGHIỆM ẢO ============ -->
-      <section id="phong-lab">
-        <div class="sec-head"><span class="sec-num">3</span><h2>Phòng thí nghiệm ảo</h2></div>
-        <p class="sec-desc">Ba trạm thí nghiệm để em trực tiếp thao tác, thay đổi điều kiện, quan sát hiện tượng và nhận phản hồi ngay. Thực hiện lần lượt từ Trạm 1 đến Trạm 3 và ghi kết quả vào phiếu quan sát ở cuối mục.</p>
-
-        <div class="lab-tabs" role="tablist" aria-label="Các trạm thí nghiệm">
-          <button class="tab-btn" role="tab" aria-selected="true" data-tab="tram1">Trạm 1 · Nhận biết môi trường</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tram2">Trạm 2 · Pha loãng dung dịch</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tram3">Trạm 3 · Phản ứng trung hoà</button>
-        </div>
-
-        <!-- ===== TRẠM 1 ===== -->
-        <div class="lab-panel active" id="panel-tram1" role="tabpanel">
-          <div class="card">
-            <div class="lab-layout">
-              <div class="lab-box">
-                <h3>Bước 1 · Chọn mẫu thử</h3>
-                <div class="sample-grid" id="sampleGrid"></div>
-                <p style="margin-top:12px; font-size:.88rem; color:var(--muted);">Giá trị pH của các mẫu là giá trị gần đúng ở điều kiện thường, dùng trong dạy học.</p>
-              </div>
-
-              <div class="lab-box lab-stage-box">
-                <div class="stage">
-                  <div class="stage-label" id="stageLabel1">Cốc đựng: Nước tinh khiết</div>
-                  <svg viewBox="0 0 220 250" role="img" aria-label="Cốc thí nghiệm ảo">
-                    <path id="liq1" class="liquid" d="M64.5 92 L77.5 222 Q78.5 232 90 232 L130 232 Q141.5 232 142.5 222 L155.5 92 Z" fill="#eef6f8" />
-                    <rect id="strip1" class="strip" x="99" y="-66" width="19" height="106" rx="4" fill="#7d4fa6" stroke="rgba(0,0,0,.18)" />
-                    <g id="probe1" class="probe" style="transform: translateY(-58px);">
-                      <rect class="probe-body" x="152" y="8" width="15" height="64" rx="5" />
-                      <rect class="probe-tip" x="158" y="72" width="3.5" height="58" />
-                    </g>
-                    <g id="dropper1" style="opacity:0; transition:opacity .3s;">
-                      <circle cx="66" cy="16" r="8" fill="#37414d" />
-                      <path d="M61 22 L63.5 62 Q66 68 68.5 62 L71 22 Z" fill="#9fb4c7" />
-                      <circle id="drop1" class="drop" cx="66" cy="76" r="4.5" fill="#7d4fa6" />
-                    </g>
-                    <path class="glass-fill" d="M58 26 L74 226 Q75.5 240 90 240 L130 240 Q144.5 240 146 226 L162 26 Z" />
-                    <path class="glass-line" d="M58 26 L74 226 Q75.5 240 90 240 L130 240 Q144.5 240 146 226 L162 26" />
-                    <line class="tick" x1="146" y1="120" x2="152.5" y2="120" />
-                    <line class="tick" x1="143.5" y1="160" x2="150" y2="160" />
-                    <line class="tick" x1="141" y1="200" x2="147.5" y2="200" />
-                  </svg>
-                  <p style="font-size:.85rem; color:var(--muted); margin:6px 0 2px; text-align:center;">Cốc thuỷ tinh 250 mL · mẫu thử 100 mL</p>
-                </div>
-              </div>
-
-              <div class="lab-box">
-                <h3>Bước 2 · Chọn phép thử</h3>
-                <div class="test-btns">
-                  <button class="test-btn" data-test="meter">Đo pH bằng máy đo pH</button>
-                  <button class="test-btn" data-test="litmus">Nhúng giấy quỳ tím</button>
-                  <button class="test-btn" data-test="phenol">Nhỏ phenolphtalein</button>
-                  <button class="test-btn" data-test="universal">Nhỏ chỉ thị vạn năng</button>
-                </div>
-                <h3 style="margin-top:18px;">Bước 3 · Quan sát kết quả</h3>
-                <div class="ph-display"><small>pH&nbsp;</small><span id="phVal1">—</span></div>
-                <span class="badge-env neutral" id="badge1" style="display:none;"></span>
-                <ul class="result-list">
-                  <li><b>Giấy quỳ tím</b><span id="resQuy">Chưa thử</span></li>
-                  <li><b>Phenolphtalein</b><span id="resPhen">Chưa thử</span></li>
-                  <li><b>Chỉ thị vạn năng</b><span id="resUni">Chưa thử</span></li>
-                </ul>
-                <p id="concl1" style="margin-top:12px; font-weight:600;">Hãy chọn một mẫu thử rồi thực hiện phép thử để kết luận môi trường của mẫu.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== TRẠM 2 ===== -->
-        <div class="lab-panel" id="panel-tram2" role="tabpanel">
-          <div class="card">
-            <p style="margin-bottom:16px;"><b>Thí nghiệm:</b> Pha loãng dần một dung dịch acid (hoặc base) bằng nước cất. Mỗi lần thêm nước, thể tích dung dịch tăng lên 10 lần. Theo em, pH thay đổi thế nào? Pha loãng mãi có biến acid thành base được không? Hãy thao tác để kiểm chứng.</p>
-            <div class="lab-layout">
-              <div class="lab-box">
-                <h3>Chọn dung dịch ban đầu</h3>
-                <div class="toggle-row">
-                  <button class="tab-btn" id="btnAcid2" aria-selected="true">HCl — pH = 1</button>
-                  <button class="tab-btn" id="btnBase2" aria-selected="false">NaOH — pH = 13</button>
-                </div>
-                <div class="btn-row" style="margin-top:0;">
-                  <button class="btn" id="btnDilute">Thêm nước cất (pha loãng ×10)</button>
-                  <button class="btn ghost" id="btnReset2">Làm lại</button>
-                </div>
-                <ul class="log-list" id="log2"></ul>
-              </div>
-
-              <div class="lab-box lab-stage-box">
-                <div class="stage">
-                  <div class="stage-label" id="stageLabel2">Dung dịch HCl loãng — có chỉ thị vạn năng</div>
-                  <svg viewBox="0 0 220 250" role="img" aria-label="Cốc dung dịch đang pha loãng">
-                    <g id="liqG2" style="transform-origin:110px 232px; transition:transform .6s ease;">
-                      <path id="liq2" class="liquid" d="M64.5 92 L77.5 222 Q78.5 232 90 232 L130 232 Q141.5 232 142.5 222 L155.5 92 Z" fill="#da291c" />
-                    </g>
-                    <path class="glass-fill" d="M58 26 L74 226 Q75.5 240 90 240 L130 240 Q144.5 240 146 226 L162 26 Z" />
-                    <path class="glass-line" d="M58 26 L74 226 Q75.5 240 90 240 L130 240 Q144.5 240 146 226 L162 26" />
-                    <line class="tick" x1="146" y1="120" x2="152.5" y2="120" />
-                    <line class="tick" x1="143.5" y1="160" x2="150" y2="160" />
-                    <line class="tick" x1="141" y1="200" x2="147.5" y2="200" />
-                  </svg>
-                  <p style="font-size:.85rem; color:var(--muted); margin:6px 0 2px; text-align:center;">Màu trong cốc là màu của chỉ thị vạn năng ở pH tương ứng</p>
-                </div>
-              </div>
-
-              <div class="lab-box">
-                <h3>Kết quả</h3>
-                <div class="ph-display"><small>pH&nbsp;</small><span id="phVal2">1,0</span></div>
-                <span class="badge-env acid" id="badge2">Môi trường acid</span>
-                <ul class="result-list">
-                  <li><b>Số lần pha loãng</b><span id="steps2">0 lần</span></li>
-                  <li><b id="concLabel2">Nồng độ ion H⁺</b><span id="conc2">10⁻¹ mol/L</span></li>
-                </ul>
-                <p id="note2" style="margin-top:12px; font-weight:600;">Mỗi lần pha loãng 10 lần, nồng độ ion H⁺ giảm 10 lần nên pH tăng thêm 1.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== TRẠM 3 ===== -->
-        <div class="lab-panel" id="panel-tram3" role="tabpanel">
-          <div class="card">
-            <p style="margin-bottom:16px;"><b>Thí nghiệm:</b> Cốc chứa 25 mL dung dịch HCl loãng đã nhỏ sẵn vài giọt phenolphtalein. Nhỏ từ từ dung dịch NaOH từ buret vào cốc, theo dõi pH và màu dung dịch. Tìm thời điểm dung dịch vừa trung tính — đó là <b>điểm tương đương</b> của phản ứng trung hoà: <span class="formula">HCl + NaOH → NaCl + H<sub>2</sub>O</span>.</p>
-            <div class="lab-layout">
-              <div class="lab-box">
-                <h3>Thao tác</h3>
-                <div class="btn-row" style="margin-top:0;">
-                  <button class="btn" id="btnDrop">Nhỏ 1 giọt NaOH</button>
-                  <button class="btn ghost" id="btnReset3">Làm lại</button>
-                </div>
-                <ul class="result-list">
-                  <li><b>Số giọt NaOH đã nhỏ</b><span id="drops3">0 giọt</span></li>
-                  <li><b>Hiện tượng phenolphtalein</b><span id="phen3">Không màu (môi trường acid)</span></li>
-                </ul>
-                <p style="margin-top:12px; font-size:.9rem; color:var(--muted);">Gợi ý: nhỏ chậm khi pH gần 7 — chỉ cần dư một giọt NaOH, pH cũng tăng vọt và phenolphtalein chuyển hồng.</p>
-              </div>
-
-              <div class="lab-box lab-stage-box">
-                <div class="stage">
-                  <div class="stage-label">Buret đựng dung dịch NaOH — cốc đựng HCl + phenolphtalein</div>
-                  <svg viewBox="0 0 220 250" role="img" aria-label="Buret nhỏ NaOH vào cốc HCl">
-                    <rect x="86" y="2" width="48" height="7" rx="3" fill="#37414d" />
-                    <rect x="100" y="6" width="20" height="88" fill="rgba(120,160,150,.12)" stroke="#8fa5ad" stroke-width="1.6" />
-                    <rect x="103" y="34" width="14" height="57" fill="#bcd7f5" />
-                    <path d="M104 94 L110 110 L116 94 Z" fill="#8fa5ad" />
-                    <circle id="drop3" class="drop" cx="110" cy="116" r="4" fill="#5b93e6" />
-                    <path id="liq3" class="liquid" d="M64.5 168 L77.5 228 Q78.5 236 90 236 L130 236 Q141.5 236 142.5 228 L155.5 168 Z" fill="#da291c" />
-                    <path class="glass-fill" d="M58 118 L74 232 Q75.5 244 90 244 L130 244 Q144.5 244 146 232 L162 118 Z" />
-                    <path class="glass-line" d="M58 118 L74 232 Q75.5 244 90 244 L130 244 Q144.5 244 146 232 L162 118" />
-                  </svg>
-                  <p style="font-size:.85rem; color:var(--muted); margin:6px 0 2px; text-align:center;">Màu dung dịch theo chỉ thị vạn năng; phenolphtalein chuyển hồng khi pH ≥ 8,2</p>
-                </div>
-              </div>
-
-              <div class="lab-box">
-                <h3>Theo dõi pH</h3>
-                <div class="ph-display"><small>pH&nbsp;</small><span id="phVal3">1,0</span></div>
-                <span class="badge-env acid" id="badge3">Môi trường acid</span>
-                <p id="msg3" style="margin-top:10px; font-weight:600;">Dung dịch đang có tính acid. Hãy nhỏ dần NaOH.</p>
-                <div class="curve-box">
-                  <svg viewBox="0 0 300 190" role="img" aria-label="Đồ thị pH theo số giọt NaOH">
-                    <line class="curve-grid" x1="34" y1="88" x2="292" y2="88" />
-                    <line class="curve-grid" x1="163" y1="10" x2="163" y2="168" />
-                    <polyline id="curvePath" class="curve-line" points="" />
-                    <circle id="curveDot" class="curve-dot" cx="34" cy="157" r="5" />
-                    <text class="axis-text" x="6" y="172">0</text>
-                    <text class="axis-text" x="6" y="92">7</text>
-                    <text class="axis-text" x="2" y="16">14</text>
-                    <text class="axis-text" x="30" y="184">0</text>
-                    <text class="axis-text" x="156" y="184">10</text>
-                    <text class="axis-text" x="282" y="184">20</text>
-                    <text class="axis-text" x="212" y="184">giọt NaOH →</text>
-                    <text class="axis-text" x="6" y="30" transform="rotate(-90 12 100)"></text>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== PHIẾU QUAN SÁT ===== -->
-        <div class="card" style="margin-top:18px;">
-          <h3 style="margin-bottom:6px;">Phiếu quan sát — Trạm 1: Nhận biết môi trường</h3>
-          <p class="progress-line" id="obsProgress">Đã ghi nhận: 0 / 11 mẫu thử</p>
-          <p style="font-size:.93rem;">Bảng tự động ghi lại kết quả mỗi khi em thực hiện phép thử ở Trạm 1. <b>Nhiệm vụ:</b> thử ít nhất 6 mẫu, trong đó có cả mẫu thuộc môi trường acid, môi trường base và môi trường trung tính; sau đó viết kết luận chung: <i>dựa vào dấu hiệu nào để nhận biết môi trường của một dung dịch?</i></p>
-          <div class="table-scroll">
-            <table class="ind">
-              <thead>
-                <tr><th>Mẫu thử</th><th>pH đo được</th><th>Quỳ tím</th><th>Phenolphtalein</th><th>Kết luận môi trường</th></tr>
-              </thead>
-              <tbody id="obsBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ 4. PHET ============ -->
-      <section id="phet">
-        <div class="sec-head"><span class="sec-num">4</span><h2>Khám phá thêm với mô phỏng PhET</h2></div>
-        <p class="sec-desc">Mô phỏng “Thang đo pH” (pH Scale) của PhET — Đại học Colorado Boulder (Hoa Kỳ), giao diện tiếng Việt. Em có thể đo pH của nhiều chất trong đời sống, xem số ion H<sub>3</sub>O<sup>+</sup> và OH<sup>−</sup> ở cấp độ vi mô, và tự pha chế dung dịch theo pH mong muốn. Mô phỏng tải trực tuyến nên cần có kết nối Internet.</p>
-        <div class="embed tall">
-          <iframe src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_vi.html" title="Mô phỏng PhET: Thang đo pH" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <div class="btn-row">
-          <a class="btn" href="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_vi.html" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center;">Mở mô phỏng PhET ở thẻ mới</a>
-        </div>
-        <div class="card" style="margin-top:16px;">
-          <h3>Nhiệm vụ khám phá với PhET</h3>
-          <ol class="task-list">
-            <li>Ở màn hình <b>“Vĩ mô” (Macro)</b>, lần lượt đo pH của cà phê, nước, xà phòng tay và chất tẩy rửa. Sắp xếp các chất theo chiều pH tăng dần và cho biết chất nào là acid, chất nào là base.</li>
-            <li>Chọn một dung dịch acid, thêm dần nước vào cốc. pH thay đổi như thế nào? Làm tương tự với một dung dịch base và so sánh — kết quả có giống Trạm 2 không?</li>
-            <li>Ở màn hình <b>“Dung dịch của tôi” (My Solution)</b>, hãy tự tạo một dung dịch có pH = 4 và một dung dịch có pH = 10. Muốn pH thay đổi, em đã thay đổi đại lượng nào?</li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ============ 5. VIDEO ============ -->
-      <section id="video">
-        <div class="sec-head"><span class="sec-num">5</span><h2>Video thí nghiệm</h2></div>
-        <p class="sec-desc">Xem video bài học về base và thang pH (Khoa học tự nhiên 8 — bộ sách Kết nối tri thức với cuộc sống, Bài 9), trong đó có thí nghiệm thật với dung dịch NaOH, giấy quỳ tím, phenolphtalein và dung dịch HCl. So sánh hiện tượng trong video với kết quả em vừa làm ở Trạm 1 và Trạm 3.</p>
-        <div class="embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/yL9p7uI2O9s?enablejsapi=1" title="Video bài học Bài 9: Base. Thang pH — KHTN 8" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <div class="card" style="margin-top:16px;">
-          <h3>Câu hỏi quan sát khi xem video</h3>
-          <ol class="task-list">
-            <li>Nhỏ dung dịch NaOH lên giấy quỳ tím và vào dung dịch phenolphtalein: hiện tượng gì xảy ra? Kết luận gì về tính chất của dung dịch base?</li>
-            <li>Khi nhỏ từ từ dung dịch HCl vào hỗn hợp NaOH + phenolphtalein, màu hồng biến đổi thế nào? Hiện tượng đó chứng tỏ điều gì?</li>
-            <li>Người ta xác định pH của các dung dịch trong video bằng cách nào? Giá trị pH đọc được cho biết điều gì về dung dịch?</li>
-          </ol>
-          <p style="margin-top:12px; font-size:.93rem;">Nếu lớp học dùng bộ sách Cánh Diều, xem thêm bài giảng <a href="https://Vietjack.com/khoa-hoc-tu-nhien-8-cd/bai-10-thang-ph.jsp" target="_blank" rel="noopener">Bài 10: Thang pH — Khoa học tự nhiên 8 (Cánh Diều) trên VietJack</a>.</p>
-        </div>
-      </section>
-
-      <!-- ============ 6. LUYỆN TẬP ============ -->
-      <section id="luyen-tap">
-        <div class="sec-head"><span class="sec-num">6</span><h2>Luyện tập và củng cố</h2></div>
-        <p class="sec-desc">Chơi trò chơi khởi động và luyện tập trên Wordwall (các hoạt động do giáo viên chia sẻ công khai), sau đó tự kiểm tra bằng bài trắc nghiệm ngay trong trang — mỗi câu đều có phản hồi và giải thích ngay khi chọn đáp án.</p>
-
-        <div class="link-cards">
-          <a class="link-card" href="https://wordwall.net/resource/104999799/khtn/c%C3%A2u-h%E1%BB%8Fi-kh%E1%BB%9Fi-%C4%91%E1%BB%99ng" target="_blank" rel="noopener">
-            <h3>Wordwall · Câu hỏi khởi động — Vòng quay thang pH</h3>
-            <p>Quay vòng quay và trả lời nhanh các câu hỏi về thang pH, sự đổi màu của quỳ tím và môi trường của dung dịch. Phù hợp cho phần khởi động đầu giờ.</p>
-            <span class="go">Mở hoạt động trên Wordwall →</span>
-          </a>
-          <a class="link-card" href="https://wordwall.net/resource/104285667/%C4%91%E1%BA%A5u-tr%C6%B0%E1%BB%9Dng-ph" target="_blank" rel="noopener">
-            <h3>Wordwall · Đấu trường pH — Quiz</h3>
-            <p>Bộ câu hỏi trắc nghiệm về giá trị pH trong cơ thể và đời sống: máu, dạ dày, nước lọc, đất trồng và mưa acid. Phù hợp cho phần luyện tập, vận dụng cuối giờ.</p>
-            <span class="go">Mở hoạt động trên Wordwall →</span>
-          </a>
-        </div>
-
-        <div class="card" style="margin-top:18px;">
-          <h3 style="margin-bottom:4px;">Tự kiểm tra: Acid – Base – Thang pH (8 câu)</h3>
-          <p class="quiz-score" id="quizScore">Đã trả lời: 0 / 8 câu · Đúng: 0 câu</p>
-          <div id="quizBox"></div>
-          <div class="quiz-final" id="quizFinal"></div>
-          <div class="btn-row">
-            <button class="btn ghost" id="btnQuizReset">Làm lại bài tự kiểm tra</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ 7. HƯỚNG DẪN KHAI THÁC ============ -->
-      <section id="huong-dan">
-        <div class="sec-head"><span class="sec-num">7</span><h2>Hướng dẫn khai thác</h2></div>
-        <div class="guide-grid">
-          <div class="card">
-            <h3>Đối với giáo viên</h3>
-            <ul>
-              <li>Gợi ý tiến trình 1 tiết (45 phút): Khởi động bằng Wordwall (5′) → Kiến thức cốt lõi và Trạm 1 theo hướng dẫn của giáo viên (15′) → Học sinh làm việc nhóm với Trạm 2, Trạm 3 và phiếu quan sát (12′) → Mở rộng bằng mô phỏng PhET (5′) → Tự kiểm tra và vận dụng (5′) → Nhận xét, dặn dò (3′).</li>
-              <li>Dùng Trạm 1–3 để thay thế thí nghiệm thật khi thiếu hoá chất, thiết bị, hoặc cho học sinh luyện tập lại nhiều lần trước và sau giờ thực hành thật.</li>
-              <li>Thu phiếu quan sát (chụp ảnh màn hình hoặc chép lại) làm minh chứng đánh giá thường xuyên cho hoạt động thực hành.</li>
-              <li>Có thể thay hai liên kết Wordwall bằng hoạt động Wordwall của chính lớp mình nếu đã có.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Đối với học sinh</h3>
-            <ul>
-              <li>Đọc mục Kiến thức cốt lõi, sau đó thao tác theo thứ tự Trạm 1 → Trạm 2 → Trạm 3; mỗi phép thử đều phải quan sát hiện tượng rồi mới xem kết luận.</li>
-              <li>Hoàn thành nhiệm vụ trong phiếu quan sát: thử ít nhất 6 mẫu thuộc đủ 3 loại môi trường.</li>
-              <li>Hoàn thành 3 nhiệm vụ khám phá với PhET và trả lời 3 câu hỏi quan sát khi xem video.</li>
-              <li>Làm bài tự kiểm tra ở mục Luyện tập; câu nào sai, đọc kỹ phần giải thích và quay lại trạm thí nghiệm tương ứng để thử lại.</li>
-              <li>Học liệu dùng được trên điện thoại, máy tính bảng và máy tính để tự học ở nhà.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Điều kiện kỹ thuật</h3>
-            <ul>
-              <li>Thiết bị: máy tính, máy tính bảng hoặc điện thoại thông minh có trình duyệt web hiện đại (Chrome, Edge, Firefox, Safari); trên lớp có thể trình chiếu bằng máy chiếu hoặc TV.</li>
-              <li>Phần thí nghiệm ảo, phiếu quan sát và bài tự kiểm tra chạy trực tiếp trong trang, không cần cài đặt thêm phần mềm.</li>
-              <li>Mô phỏng PhET và video YouTube tải trực tuyến, cần có kết nối Internet khi sử dụng hai mục này.</li>
-              <li>Không yêu cầu đăng nhập, không thu thập thông tin cá nhân của học sinh.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ 8. NGUỒN & BẢN QUYỀN ============ -->
-      <section id="nguon">
-        <div class="sec-head"><span class="sec-num">8</span><h2>Nguồn tài liệu và bản quyền</h2></div>
-        <div class="card">
-          <ul class="src-list">
-            <li><b>Nội dung kiến thức và yêu cầu cần đạt:</b> Chương trình giáo dục phổ thông 2018, môn Khoa học tự nhiên; Sách giáo khoa Khoa học tự nhiên 8 — các bài Acid, Base, Thang pH.</li>
-            <li><b>Mô phỏng PhET “Thang đo pH” (pH Scale):</b> PhET Interactive Simulations, Đại học Colorado Boulder (Hoa Kỳ), cấp phép theo CC BY 4.0 — trang web: phet.colorado.edu. Học liệu này nhúng trực tiếp mô phỏng gốc, không sao chép hay chỉnh sửa nội dung mô phỏng.</li>
-            <li><b>Video bài học Bài 9 “Base. Thang pH”:</b> nhúng từ YouTube theo cơ chế nhúng công khai, qua trang Hoc247 (hoc247.net); bản quyền video thuộc về chủ sở hữu video. Bài giảng tham khảo thêm: VietJack (vietjack.com).</li>
-            <li><b>Hoạt động Wordwall:</b> “Câu hỏi khởi động” và “Đấu trường pH” là hoạt động do giáo viên chia sẻ công khai trên nền tảng Wordwall (wordwall.net); bản quyền thuộc về tác giả của từng hoạt động, học liệu chỉ liên kết tới, không sao chép nội dung.</li>
-            <li><b>Số liệu pH của các mẫu thử:</b> giá trị gần đúng dùng trong dạy học phổ thông (đo bằng giấy pH, máy đo pH ở điều kiện thường), đối chiếu với hoạt động thực hành trong Sách giáo khoa Khoa học tự nhiên 8 và dữ liệu mẫu của mô phỏng PhET; khi đo mẫu thật, kết quả có thể dao động nhẹ tuỳ mẫu và điều kiện đo.</li>
-            <li><b>Khai báo sử dụng trí tuệ nhân tạo:</b> Học liệu có sử dụng công cụ trí tuệ nhân tạo hỗ trợ thiết kế giao diện và lập trình phần thí nghiệm ảo. Toàn bộ nội dung kiến thức, số liệu và câu hỏi đã được nhóm giáo viên rà soát, đối chiếu với sách giáo khoa; nhóm giáo viên chịu trách nhiệm về tính chính xác của học liệu theo quy định tại Công văn số 5158/SGDĐT-GDTrH.</li>
-            <li><b>Hình ảnh, minh họa:</b> toàn bộ hình vẽ dụng cụ thí nghiệm trong trang do học liệu tự thiết kế bằng đồ hoạ vector, không sử dụng hình ảnh có bản quyền của bên thứ ba.</li>
-          </ul>
-        </div>
-      </section>
-
-      <footer>
-        <p><b>Thí nghiệm ảo Acid – Base – Thang pH</b> · Học liệu tương tác và mô phỏng, môn Khoa học tự nhiên lớp 8 · Nhóm giáo viên: Lê Minh Khuê - Nguyễn Thị Sự — Trường THCS Võ Thị Sáu, phường An Biên, thành phố Hải Phòng.</p>
-        <p>Xây dựng theo Công văn số 5158/SGDĐT-GDTrH ngày 15/8/2026 của Sở Giáo dục và Đào tạo Hải Phòng · Phiên bản 1.0, năm học 2026–2027.</p>
-      </footer>
-    </div>
-
-    <script>
-      "use strict";
-      /* ================= Dữ liệu dùng chung ================= */
-      var UI_COLORS = ["#b71c1c","#da291c","#e86a17","#f08c00","#f2b705","#e6cf10","#a9bd1f","#43a047","#00a087","#0091a8","#1e6fd9","#3f51b5","#6a3ec9","#7b1fa2","#4a148c"];
-      var UI_NAMES = ["đỏ sẫm","đỏ","đỏ cam","cam","vàng cam","vàng","vàng lục","xanh lá","xanh lục","xanh lam lục","xanh dương","chàm","tím","tím","tím sẫm"];
-      function hexRgb(h){ return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)]; }
-      function colorForPh(ph){
-        ph = Math.max(0, Math.min(14, ph));
-        var lo = Math.floor(ph), hi = Math.ceil(ph), f = ph - lo;
-        if (lo === hi) return UI_COLORS[lo];
-        var a = hexRgb(UI_COLORS[lo]), b = hexRgb(UI_COLORS[hi]);
-        var r = Math.round(a[0]+(b[0]-a[0])*f), g = Math.round(a[1]+(b[1]-a[1])*f), bl = Math.round(a[2]+(b[2]-a[2])*f);
-        return "rgb(" + r + "," + g + "," + bl + ")";
-      }
-      function fmt(v){ return v.toFixed(1).replace(".", ","); }
-      function sup(x){
-        var map = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","-":"⁻"};
-        return String(x).split("").map(function(c){ return map[c] || c; }).join("");
-      }
-      function envOf(ph){
-        if (ph < 7) return { key: "acid", label: "Môi trường acid" };
-        if (ph > 7) return { key: "base", label: "Môi trường base" };
-        return { key: "neutral", label: "Môi trường trung tính" };
-      }
-      function $(id){ return document.getElementById(id); }
-
-      /* ================= Thang pH (mục Kiến thức) ================= */
-      (function buildScale(){
-        var bar = $("phScaleBar"), i, d;
-        for (i = 0; i <= 14; i++){
-          d = document.createElement("div");
-          d.style.background = UI_COLORS[i];
-          d.textContent = i;
-          bar.appendChild(d);
-        }
-      })();
-
-      /* ================= Tabs các trạm ================= */
-      var tabBtns = document.querySelectorAll(".tab-btn[data-tab]");
-      tabBtns.forEach(function(btn){
-        btn.addEventListener("click", function(){
-          tabBtns.forEach(function(b){ b.setAttribute("aria-selected", "false"); });
-          btn.setAttribute("aria-selected", "true");
-          document.querySelectorAll(".lab-panel").forEach(function(p){ p.classList.remove("active"); });
-          $("panel-" + btn.getAttribute("data-tab")).classList.add("active");
-        });
-      });
-
-      /* ================= TRẠM 1 ================= */
-      var SAMPLES = [
-        { id: "hcl",     name: "Dung dịch HCl loãng",   note: "acid, phòng thí nghiệm",   ph: 1,  tint: "#f2f6f6" },
-        { id: "chanh",   name: "Nước chanh",            note: "chứa acid citric",          ph: 2,  tint: "#f7f2c4" },
-        { id: "giam",    name: "Giấm ăn",               note: "chứa acetic acid ≈ 5%",     ph: 3,  tint: "#f5f1de" },
-        { id: "cachua",  name: "Nước ép cà chua",       note: "",                          ph: 4,  tint: "#f6d7c3" },
-        { id: "caphe",   name: "Cà phê đen",            note: "",                          ph: 5,  tint: "#e6d4bc" },
-        { id: "sua",     name: "Sữa tươi",              note: "",                          ph: 6,  tint: "#fbfaf0" },
-        { id: "nuoc",    name: "Nước tinh khiết",       note: "nước cất, nước lọc",        ph: 7,  tint: "#eef6f8" },
-        { id: "baking",  name: "Dung dịch baking soda", note: "NaHCO₃ loãng",              ph: 8,  tint: "#eef4ee" },
-        { id: "xaphong", name: "Nước xà phòng",         note: "",                          ph: 10, tint: "#e7eff8" },
-        { id: "voi",     name: "Nước vôi trong",        note: "Ca(OH)₂",                   ph: 12, tint: "#f1f5f1" },
-        { id: "naoh",    name: "Dung dịch NaOH loãng",  note: "base, phòng thí nghiệm",    ph: 13, tint: "#f2f6f6" }
-      ];
-      var records = {};   // id -> {ph, quy, phen, uni}
-      var current = null, busy1 = false;
-
-      function buildSamples(){
-        var grid = $("sampleGrid");
-        SAMPLES.forEach(function(s){
-          var b = document.createElement("button");
-          b.className = "sample-btn";
-          b.setAttribute("aria-pressed", "false");
-          b.dataset.id = s.id;
-          b.innerHTML = s.name + (s.note ? "<small>" + s.note + "</small>" : "");
-          b.addEventListener("click", function(){ selectSample(s.id); });
-          grid.appendChild(b);
-        });
-      }
-      function buildObs(){
-        var tb = $("obsBody");
-        SAMPLES.forEach(function(s){
-          var tr = document.createElement("tr");
-          tr.innerHTML = "<td><b>" + s.name + "</b></td>" +
-            "<td id='obs-ph-" + s.id + "' class='empty'>—</td>" +
-            "<td id='obs-quy-" + s.id + "' class='empty'>—</td>" +
-            "<td id='obs-phen-" + s.id + "' class='empty'>—</td>" +
-            "<td id='obs-kl-" + s.id + "' class='empty'>—</td>";
-          tb.appendChild(tr);
-        });
-      }
-      function setCell(id, text){
-        var c = $(id);
-        if (!c) return;
-        c.textContent = text;
-        c.classList.remove("empty"); c.classList.add("done");
-      }
-      function updateObsProgress(){
-        var n = SAMPLES.filter(function(s){ return records[s.id]; }).length;
-        $("obsProgress").textContent = "Đã ghi nhận: " + n + " / " + SAMPLES.length + " mẫu thử";
-      }
-      function refreshReadout(){
-        var s = current, r = records[s.id] || {};
-        $("phVal1").textContent = r.ph ? r.ph : "—";
-        $("resQuy").textContent = r.quyText || "Chưa thử";
-        $("resPhen").textContent = r.phenText || "Chưa thử";
-        $("resUni").textContent = r.uniText || "Chưa thử";
-        var badge = $("badge1");
-        if (r.quy || r.phen || r.uni || r.ph){
-          var env = envOf(s.ph);
-          badge.style.display = "inline-block";
-          badge.className = "badge-env " + env.key;
-          badge.textContent = env.label;
-          $("concl1").textContent = "Kết luận: “" + s.name + "” thuộc " + env.label.toLowerCase() +
-            (s.ph === 7 ? " (pH = 7)." : " (pH ≈ " + s.ph + ").");
-          setCell("obs-kl-" + s.id, env.label.replace("Môi trường ", ""));
-        } else {
-          badge.style.display = "none";
-          $("concl1").textContent = "Hãy chọn một mẫu thử rồi thực hiện phép thử để kết luận môi trường của mẫu.";
-        }
-      }
-      function selectSample(id){
-        if (busy1) return;
-        current = SAMPLES.filter(function(s){ return s.id === id; })[0];
-        document.querySelectorAll(".sample-btn").forEach(function(b){
-          b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false");
-        });
-        $("stageLabel1").textContent = "Cốc đựng: " + current.name;
-        var liq = $("liq1");
-        liq.setAttribute("fill", current.tint);
-        var strip = $("strip1");
-        strip.style.transform = "translateY(0px)";
-        strip.setAttribute("fill", "#7d4fa6");
-        $("probe1").style.transform = "translateY(-58px)";
-        refreshReadout();
-      }
-      function ensureRecord(){
-        if (!records[current.id]) records[current.id] = {};
-        return records[current.id];
-      }
-      function doTest(kind){
-        if (busy1 || !current) return;
-        busy1 = true;
-        var btns = document.querySelectorAll(".test-btn");
-        btns.forEach(function(b){ b.disabled = true; });
-        var s = current, r = ensureRecord(), env = envOf(s.ph);
-        function finish(){
-          btns.forEach(function(b){ b.disabled = false; });
-          busy1 = false;
-          refreshReadout(); updateObsProgress();
-        }
-        if (kind === "meter"){
-          var probe = $("probe1");
-          probe.style.transform = "translateY(4px)";
-          setTimeout(function(){
-            r.ph = fmt(s.ph); r.phNum = s.ph;
-            setCell("obs-ph-" + s.id, s.ph);
-            $("phVal1").textContent = r.ph;
-            setTimeout(function(){ probe.style.transform = "translateY(-58px)"; finish(); }, 500);
-          }, 600);
-        } else if (kind === "litmus"){
-          var strip = $("strip1");
-          strip.style.transform = "translateY(90px)";
-          setTimeout(function(){
-            var col = env.key === "acid" ? "#d63a2a" : (env.key === "base" ? "#2057c9" : "#7d4fa6");
-            strip.setAttribute("fill", col);
-            r.quy = env.key === "acid" ? "Đỏ" : (env.key === "base" ? "Xanh" : "Không đổi (tím)");
-            r.quyText = env.key === "acid" ? "Quỳ tím chuyển sang màu đỏ." :
-                         env.key === "base" ? "Quỳ tím chuyển sang màu xanh." :
-                         "Quỳ tím không đổi màu (vẫn tím).";
-            setCell("obs-quy-" + s.id, r.quy);
-            finish();
-          }, 650);
-        } else if (kind === "phenol" || kind === "universal"){
-          var dropper = $("dropper1"), drop = $("drop1");
-          var isPhen = kind === "phenol";
-          var pink = s.ph >= 9;
-          drop.setAttribute("fill", isPhen ? "#ef6ea4" : colorForPh(s.ph));
-          dropper.style.opacity = "1";
-          drop.classList.remove("falling"); drop.getBoundingClientRect();
-          drop.classList.add("falling");
-          setTimeout(function(){
-            dropper.style.opacity = "0";
-            if (isPhen){
-              r.phen = pink ? "Hồng" : "Không màu";
-              r.phenText = pink ? "Dung dịch chuyển sang màu hồng." : "Dung dịch vẫn không màu.";
-              if (pink) $("liq1").setAttribute("fill", "#f6a8c6");
-              setCell("obs-phen-" + s.id, r.phen);
-            } else {
-              r.uni = "pH ≈ " + s.ph;
-              r.uniText = "Chỉ thị chuyển sang màu " + UI_NAMES[s.ph] + " — so bảng màu chuẩn: pH ≈ " + s.ph + ".";
-              $("liq1").setAttribute("fill", colorForPh(s.ph));
-              if (!r.ph){ r.ph = "≈ " + s.ph; setCell("obs-ph-" + s.id, "≈ " + s.ph); }
-            }
-            finish();
-          }, 600);
-        }
-      }
-      document.querySelectorAll(".test-btn").forEach(function(b){
-        b.addEventListener("click", function(){ doTest(b.dataset.test); });
-      });
-
-      /* ================= TRẠM 2 ================= */
-      var state2 = { solute: "acid", steps: 0 };
-      function ph2(){
-        return state2.solute === "acid" ? Math.min(1 + state2.steps, 7) : Math.max(13 - state2.steps, 7);
-      }
-      function render2(){
-        var ph = ph2(), env = envOf(ph);
-        $("phVal2").textContent = fmt(ph);
-        var badge = $("badge2");
-        badge.className = "badge-env " + env.key;
-        badge.textContent = env.label;
-        $("steps2").textContent = state2.steps + " lần";
-        if (state2.solute === "acid"){
-          $("concLabel2").textContent = "Nồng độ ion H⁺";
-          $("conc2").textContent = "10" + sup(-ph) + " mol/L";
-        } else {
-          $("concLabel2").textContent = "Nồng độ ion OH⁻";
-          $("conc2").textContent = "10" + sup(-(14 - ph)) + " mol/L";
-        }
-        $("liq2").setAttribute("fill", colorForPh(ph));
-        $("liqG2").style.transform = "scaleY(" + (0.8 + state2.steps * 0.033) + ")";
-        $("btnDilute").disabled = ph === 7;
-        if (ph === 7){
-          $("note2").textContent = "Dung dịch đã gần như trung tính (pH = 7). Pha loãng thêm bao nhiêu lần nữa, pH vẫn chỉ ≈ 7 — không thể pha loãng một acid thành base, hay một base thành acid.";
-        } else if (state2.solute === "acid"){
-          $("note2").textContent = "Mỗi lần pha loãng 10 lần, nồng độ ion H⁺ giảm 10 lần nên pH tăng thêm 1, tiến dần về 7.";
-        } else {
-          $("note2").textContent = "Mỗi lần pha loãng 10 lần, nồng độ ion OH⁻ giảm 10 lần nên pH giảm thêm 1, tiến dần về 7.";
-        }
-      }
-      function reset2(){
-        state2.steps = 0;
-        var name = state2.solute === "acid" ? "dung dịch HCl 0,1 mol/L, pH = 1" : "dung dịch NaOH 0,1 mol/L, pH = 13";
-        $("log2").innerHTML = "<li>Ban đầu: 100 mL " + name + ".</li>";
-        $("stageLabel2").textContent = (state2.solute === "acid" ? "Dung dịch HCl loãng" : "Dung dịch NaOH loãng") + " — có chỉ thị vạn năng";
-        $("btnAcid2").setAttribute("aria-selected", state2.solute === "acid" ? "true" : "false");
-        $("btnBase2").setAttribute("aria-selected", state2.solute === "base" ? "true" : "false");
-        render2();
-      }
-      $("btnAcid2").addEventListener("click", function(){ state2.solute = "acid"; reset2(); });
-      $("btnBase2").addEventListener("click", function(){ state2.solute = "base"; reset2(); });
-      $("btnReset2").addEventListener("click", reset2);
-      $("btnDilute").addEventListener("click", function(){
-        if (ph2() === 7) return;
-        state2.steps++;
-        var li = document.createElement("li");
-        li.textContent = "Lần " + state2.steps + ": thêm nước cất, thể tích tăng 10 lần → pH = " + fmt(ph2()) + ".";
-        $("log2").appendChild(li);
-        render2();
-      });
-
-      /* ================= TRẠM 3 ================= */
-      var state3 = { drops: 0 };
-      function ph3(d){ return 1 + 12 / (1 + Math.exp(-(d - 10) / 1.6)); }
-      function buildCurve(){
-        var pts = [], d, x, y;
-        for (d = 0; d <= 20.001; d += 0.5){
-          x = 34 + d * 12.9; y = 168 - ph3(d) * 11.43;
-          pts.push(x.toFixed(1) + "," + y.toFixed(1));
-        }
-        $("curvePath").setAttribute("points", pts.join(" "));
-      }
-      function render3(){
-        var d = state3.drops, ph = ph3(d), env = envOf(Math.round(ph * 10) / 10 === 7 ? 7 : ph);
-        if (ph > 6.9 && ph < 7.1) env = envOf(7);
-        $("phVal3").textContent = fmt(Math.round(ph * 10) / 10);
-        var badge = $("badge3");
-        badge.className = "badge-env " + env.key;
-        badge.textContent = env.label;
-        $("drops3").textContent = d + " giọt";
-        $("phen3").textContent = ph >= 8.2 ? "Chuyển sang màu hồng (NaOH đã dư)" : "Không màu";
-        $("liq3").setAttribute("fill", ph >= 8.2 ? "#f2a0c4" : colorForPh(ph));
-        var dot = $("curveDot");
-        dot.setAttribute("cx", 34 + d * 12.9);
-        dot.setAttribute("cy", 168 - ph * 11.43);
-        $("btnDrop").disabled = d >= 20;
-        if (d === 0) $("msg3").textContent = "Dung dịch đang có tính acid. Hãy nhỏ dần NaOH.";
-        else if (ph < 6.9) $("msg3").textContent = "H⁺ đang bị OH⁻ trung hoà dần, pH tăng chậm. Tiếp tục nhỏ NaOH.";
-        else if (ph <= 7.1) $("msg3").textContent = "Điểm tương đương! Dung dịch vừa trung tính (pH ≈ 7): HCl và NaOH đã phản ứng vừa đủ, tạo thành muối NaCl và nước.";
-        else if (ph < 8.2) $("msg3").textContent = "Đã qua điểm tương đương: dung dịch bắt đầu có tính base, nhưng phenolphtalein chưa chuyển màu.";
-        else $("msg3").textContent = "Phenolphtalein đã chuyển hồng: NaOH đã dư, dung dịch có tính base rõ rệt. Trong thực hành thật, đây là dấu hiệu đã nhỏ quá điểm tương đương.";
-      }
-      $("btnDrop").addEventListener("click", function(){
-        if (state3.drops >= 20) return;
-        var drop = $("drop3");
-        drop.classList.remove("falling"); drop.getBoundingClientRect();
-        drop.classList.add("falling");
-        state3.drops++;
-        setTimeout(render3, 180);
-      });
-      $("btnReset3").addEventListener("click", function(){ state3.drops = 0; render3(); });
-
-      /* ================= QUIZ ================= */
-      var QUIZ = [
-        { q: "Dung dịch có pH = 3 thuộc môi trường nào?", opts: ["Môi trường acid", "Môi trường base", "Môi trường trung tính", "Chưa xác định được"], ans: 0,
-          exp: "Thang pH: pH < 7 là môi trường acid, pH = 7 là trung tính, pH > 7 là môi trường base." },
-        { q: "Nhúng giấy quỳ tím vào dung dịch NaOH, quỳ tím chuyển sang màu nào?", opts: ["Màu đỏ", "Màu xanh", "Màu vàng", "Không đổi màu"], ans: 1,
-          exp: "Dung dịch base (kiềm) làm quỳ tím chuyển sang màu xanh; dung dịch acid làm quỳ tím chuyển sang màu đỏ." },
-        { q: "Nhỏ phenolphtalein vào dung dịch kiềm, dung dịch chuyển sang màu nào?", opts: ["Màu xanh", "Màu đỏ", "Màu hồng", "Vẫn không màu"], ans: 2,
-          exp: "Phenolphtalein không màu trong môi trường acid và trung tính, chuyển sang màu hồng trong môi trường base." },
-        { q: "Khi pha loãng dung dịch acid bằng nước cất, giá trị pH của dung dịch sẽ…", opts: ["Giảm dần về 0", "Tăng dần và tiến về 7", "Vượt qua 7, dung dịch thành base", "Không thay đổi"], ans: 1,
-          exp: "Pha loãng làm nồng độ ion H⁺ giảm nên pH tăng, nhưng chỉ tiến về 7 chứ không vượt qua 7 — đúng như em đã kiểm chứng ở Trạm 2." },
-        { q: "Phản ứng giữa dung dịch acid và dung dịch base tạo thành…", opts: ["Muối và khí hydrogen", "Muối và nước", "Một acid mới và một base mới", "Chỉ có nước"], ans: 1,
-          exp: "Đó là phản ứng trung hoà. Ví dụ: HCl + NaOH → NaCl + H₂O." },
-        { q: "Đất trồng bị chua (pH thấp). Biện pháp cải tạo đất phổ biến là…", opts: ["Tưới thêm nhiều nước mưa", "Bón vôi (Ca(OH)₂, CaO)", "Bón thêm phân có tính acid", "Che phủ đất bằng nilon"], ans: 1,
-          exp: "Vôi là base, trung hoà bớt acid trong đất, nâng pH của đất lên mức phù hợp cho cây trồng." },
-        { q: "Dịch vị trong dạ dày người chứa acid nào và có pH khoảng bao nhiêu?", opts: ["Acetic acid, pH ≈ 5", "Hydrochloric acid, pH ≈ 2", "Sulfuric acid, pH ≈ 7", "Citric acid, pH ≈ 9"], ans: 1,
-          exp: "Dạ dày tiết hydrochloric acid (HCl) với pH khoảng 1,5 – 2 để tiêu hoá thức ăn và diệt khuẩn; thừa acid dạ dày gây đau, loét." },
-        { q: "Để xác định gần đúng giá trị pH của một dung dịch, ta dùng…", opts: ["Giấy quỳ tím", "Nhiệt kế", "Giấy pH, so màu với bảng màu chuẩn", "Cân điện tử"], ans: 2,
-          exp: "Giấy quỳ tím chỉ cho biết dung dịch thuộc môi trường acid, base hay trung tính; muốn biết giá trị pH gần đúng cần dùng giấy pH (hoặc máy đo pH)." }
-      ];
-      var quizState = { answered: 0, correct: 0, done: {} };
-      function renderQuiz(){
-        var box = $("quizBox");
-        box.innerHTML = "";
-        quizState = { answered: 0, correct: 0, done: {} };
-        QUIZ.forEach(function(item, qi){
-          var wrap = document.createElement("div");
-          wrap.className = "quiz-q";
-          var h = document.createElement("h3");
-          h.textContent = "Câu " + (qi + 1) + ". " + item.q;
-          wrap.appendChild(h);
-          var opts = document.createElement("div");
-          opts.className = "quiz-opts";
-          item.opts.forEach(function(text, oi){
-            var b = document.createElement("button");
-            b.className = "quiz-opt";
-            b.textContent = String.fromCharCode(65 + oi) + ". " + text;
-            b.addEventListener("click", function(){ answerQuiz(qi, oi, wrap); });
-            opts.appendChild(b);
-          });
-          wrap.appendChild(opts);
-          var exp = document.createElement("p");
-          exp.className = "quiz-exp";
-          exp.innerHTML = "<b>Giải thích:</b> " + item.exp;
-          wrap.appendChild(exp);
-          box.appendChild(wrap);
-        });
-        updateQuizScore();
-        $("quizFinal").className = "quiz-final";
-        $("quizFinal").textContent = "";
-      }
-      function updateQuizScore(){
-        $("quizScore").textContent = "Đã trả lời: " + quizState.answered + " / " + QUIZ.length + " câu · Đúng: " + quizState.correct + " câu";
-      }
-      function answerQuiz(qi, oi, wrap){
-        if (quizState.done[qi]) return;
-        quizState.done[qi] = true;
-        quizState.answered++;
-        var item = QUIZ[qi];
-        var btns = wrap.querySelectorAll(".quiz-opt");
-        btns.forEach(function(b, bi){
-          b.disabled = true;
-          if (bi === item.ans) b.classList.add("correct");
-          else if (bi === oi) b.classList.add("wrong");
-        });
-        if (oi === item.ans) quizState.correct++;
-        wrap.querySelector(".quiz-exp").classList.add("show");
-        updateQuizScore();
-        if (quizState.answered === QUIZ.length){
-          var f = $("quizFinal"), c = quizState.correct;
-          f.className = "quiz-final show";
-          f.textContent = c === QUIZ.length ? "Xuất sắc! Em trả lời đúng cả 8 câu — em đã nắm vững kiến thức về acid, base và thang pH." :
-            c >= 6 ? "Tốt! Em trả lời đúng " + c + "/8 câu. Đọc lại phần giải thích của các câu sai và thử lại các trạm thí nghiệm liên quan nhé." :
-            c >= 4 ? "Em trả lời đúng " + c + "/8 câu. Hãy xem lại mục Kiến thức cốt lõi và làm lại các trạm thí nghiệm, rồi thử sức lần nữa." :
-            "Em trả lời đúng " + c + "/8 câu. Đừng nản — quay lại Trạm 1, 2, 3 thao tác lại từng thí nghiệm, đối chiếu với Kiến thức cốt lõi rồi làm lại bài này nhé.";
-        }
-      }
-      $("btnQuizReset").addEventListener("click", renderQuiz);
-
-      /* ================= Khởi tạo ================= */
-      buildSamples();
-      buildObs();
-      selectSample("nuoc");
-      reset2();
-      buildCurve();
-      render3();
-      renderQuiz();
-    </script>
-  </body>
+/* ============ 5. TỰ HỌC ============ */
+const LV=[
+ {c:"lv1",n:"Mức 1 – Nhận biết",items:[
+  {q:"Kể tên 3 thành phần chính có ở mọi tế bào.",a:"Màng tế bào, chất tế bào, nhân.",h:["Nhớ lại sơ đồ gắn nhãn ở Bài giảng số.","Có 1 bộ phận bao bên ngoài, 1 phần lỏng bên trong và 1 “trung tâm điều khiển"+"”."]},
+  {q:"Kể tên 3 bộ phận chính của kính hiển vi quang học.",a:"Thị kính, vật kính, bàn kính (còn có ốc to, ốc nhỏ, gương/đèn…).",h:["Xem hình ở thẻ “Trình bày, minh họa”.","Chỗ mắt nhìn vào là…?"]}]},
+ {c:"lv2",n:"Mức 2 – Thông hiểu",items:[
+  {q:"Vì sao phải dùng vật kính nhỏ trước khi đổi sang vật kính 40x?",a:"Vật kính nhỏ cho vùng nhìn rộng, dễ tìm và lấy nét tiêu bản; sau đó mới chuyển 40x và chỉ chỉnh ốc nhỏ để tránh chạm vỡ lam kính.",h:["Vùng nhìn rộng hay hẹp thì dễ tìm mẫu hơn?","Vật kính 40x ở rất gần lam kính."]},
+  {q:"Nêu 2 điểm khác nhau giữa tế bào hành tây và tế bào trứng cá.",a:"Hành tây: nhỏ, nhiều cạnh, xếp sát nhau, có thành tế bào; trứng cá: lớn, hình cầu, rời nhau.",h:["So hình dạng và kích thước.","So cách sắp xếp các tế bào."]}]},
+ {c:"lv3",n:"Mức 3 – Vận dụng",items:[
+  {q:"Em quan sát tiêu bản thấy toàn các “bọt tròn” trong suốt, không thấy nhân. Em đoán nguyên nhân và cách khắc phục.",a:"Có thể là bọt khí do đậy lamen không đúng cách (phải đậy nghiêng từ một cạnh); làm lại tiêu bản, đậy lamen từ một cạnh và thấm nước thừa.",h:["Hình tròn, viền đen đậm, rỗng bên trong là dấu hiệu của gì?","Xem lại bước 3 làm tiêu bản."]},
+  {q:"Vì sao ăn cà rốt, rau xanh… lại gọi là ăn các tế bào thực vật? Tế bào thực vật có đặc điểm nào khác tế bào động vật?",a:"Rau, củ được cấu tạo từ tế bào thực vật; chúng có thành tế bào, và tế bào ở phần xanh có lục lạp.",h:["Rau củ có phải là sinh vật (hoặc bộ phận của sinh vật) không?"]}]}];
+$("#selfstudy").innerHTML=LV.map(l=>`<div class="card"><h3><span class="lv ${l.c}">${l.n}</span></h3>${l.items.map(it=>`<div style="margin:8px 0"><b>${it.q}</b><br><input type="text" style="width:100%;margin-top:4px" placeholder="Em viết câu trả lời…">
+ ${it.h.map((h,i)=>`<details><summary>Gợi ý ${i+1}</summary>${h}</details>`).join("")}<details><summary>Xem đáp án mẫu (sau khi em đã tự làm)</summary>${it.a}</details></div>`).join("")}</div>`).join("");
+const SC=["Em nêu được tế bào là đơn vị cơ bản của sự sống","Em gọi tên được các bộ phận chính của kính hiển vi","Em làm được tiêu bản biểu bì hành tây","Em lấy nét rõ ở 10x và 40x an toàn","Em phân biệt được tế bào hành tây và tế bào trứng cá"];
+var sck=JSON.parse(LS.g("khtn6_self")||"[]");
+function drawSelf(){$("#selfchk").innerHTML=SC.map((s,i)=>`<label style="display:block;margin:4px 0"><input type="checkbox" data-i="${i}" ${sck[i]?"checked":""}> ${s}</label>`).join("");
+ $$("#selfchk input").forEach(c=>c.onchange=()=>{sck[+c.dataset.i]=c.checked;LS.s("khtn6_self",JSON.stringify(sck));upd()});upd()}
+function upd(){const n=SC.filter((_,i)=>sck[i]).length;$("#selffb").textContent=n===SC.length?"🎉 Em đã tự tin cả 5 mục! Hãy làm bài kiểm tra để xác nhận.":`Em đã tự tin ${n}/5 mục. Mục chưa tick: ôn ở thẻ tương ứng, rồi quay lại.`}
+drawSelf();
+</script>
+</body>
 </html>
